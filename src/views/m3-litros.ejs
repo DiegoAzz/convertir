@@ -1,0 +1,67 @@
+<%- include('partials/header') %>
+
+<section class="py-12 text-center max-w-4xl mx-auto px-4">
+  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-semibold mb-4">
+    <span>💧</span> Capacidad y Volumen
+  </div>
+  <h1 class="text-3xl sm:text-5xl font-black text-white">Convertir Metros Cúbicos (m³) a Litros (L)</h1>
+  <p class="mt-3 text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">Calculadora instantánea y tabla de equivalencias de m³ a litros y viceversa.</p>
+</section>
+
+<main class="max-w-4xl mx-auto px-4 pb-20 space-y-10">
+  <!-- CALCULADORA RÁPIDA -->
+  <div class="glass-card rounded-3xl p-6 sm:p-8 border-blue-500/30 shadow-2xl">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+      <div class="space-y-2">
+        <label class="block text-xs font-bold uppercase text-slate-400">Metros Cúbicos (m³)</label>
+        <input type="number" id="input-m3" value="1" step="any" class="w-full px-4 py-3.5 rounded-xl bg-slate-900 border border-white/10 text-white font-black text-2xl focus:outline-none focus:border-blue-500">
+      </div>
+      <div class="space-y-2">
+        <label class="block text-xs font-bold uppercase text-slate-400">Resultado en Litros (L)</label>
+        <div class="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-blue-500/30 text-blue-400 font-black text-2xl" id="output-litros">
+          1.000 L
+        </div>
+      </div>
+    </div>
+    <div class="mt-4 p-3 rounded-xl bg-slate-950 border border-white/5 text-xs text-slate-400 font-mono">
+      Fórmula: Litros = Metros Cúbicos × 1.000
+    </div>
+  </div>
+
+  <!-- TABLA DE EQUIVALENCIAS -->
+  <div class="glass-card rounded-3xl p-6 sm:p-8 border-white/10 space-y-4">
+    <h3 class="text-xl font-bold text-white">Tabla de Equivalencias Rápidas</h3>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm text-slate-300">
+        <thead class="bg-slate-900 text-xs uppercase font-bold text-slate-400">
+          <tr>
+            <th class="p-3">Metros Cúbicos (m³)</th>
+            <th class="p-3">Litros (L)</th>
+            <th class="p-3">Galones (US)</th>
+            <th class="p-3">Uso Típico</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/5 font-mono text-xs">
+          <tr><td class="p-3">0.001 m³</td><td class="p-3 font-bold text-white">1 L</td><td class="p-3">0.26 gal</td><td>Botella de agua grande</td></tr>
+          <tr><td class="p-3">0.1 m³</td><td class="p-3 font-bold text-white">100 L</td><td class="p-3">26.42 gal</td><td>Calentador de agua</td></tr>
+          <tr><td class="p-3">0.5 m³</td><td class="p-3 font-bold text-white">500 L</td><td class="p-3">132.09 gal</td><td>Tanque de reserva pequeño</td></tr>
+          <tr><td class="p-3">1 m³</td><td class="p-3 font-bold text-blue-400">1.000 L</td><td class="p-3">264.17 gal</td><td>Tanque de agua estándar casa</td></tr>
+          <tr><td class="p-3">5 m³</td><td class="p-3 font-bold text-white">5.000 L</td><td class="p-3">1.320.86 gal</td><td>Carrotanque pequeño</td></tr>
+          <tr><td class="p-3">10 m³</td><td class="p-3 font-bold text-white">10.000 L</td><td class="p-3">2.641.72 gal</td><td>Piscina pequeña / cisterna</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>
+
+<script>
+  function calc() {
+    const v = parseFloat(document.getElementById('input-m3').value) || 0;
+    const l = v * 1000;
+    document.getElementById('output-litros').textContent = `${ConvertEngine.formatearNumero(l)} L`;
+  }
+  document.getElementById('input-m3').addEventListener('input', calc);
+  calc();
+</script>

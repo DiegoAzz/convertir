@@ -1,0 +1,458 @@
+<%- include('partials/header') %>
+
+<!-- HERO & BUSCADOR INTELIGENTE EN VIVO -->
+<section class="py-12 sm:py-16 text-center relative overflow-hidden">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-semibold mb-5">
+      <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
+      <span>⚡ Conversión Instantánea en Tiempo Real</span>
+    </div>
+
+    <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
+      Conversor Universal de <br class="hidden sm:inline">
+      <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400">
+        Unidades, Medidas y Fórmulas
+      </span>
+    </h1>
+
+    <p class="mt-4 text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+      Convierte al instante cualquier magnitud física: volumen, metros cúbicos a km en tuberías, peso, longitud, temperatura y más.
+    </p>
+
+    <!-- BARRA DE BÚSQUEDA INTELIGENTE NATURAL -->
+    <div class="mt-8 max-w-3xl mx-auto">
+      <div class="relative glass-card rounded-2xl p-2 sm:p-2.5 border-blue-500/30 shadow-2xl focus-within:border-blue-400 transition-all">
+        <div class="flex items-center gap-2">
+          <div class="pl-3 text-slate-400">
+            <i data-lucide="search" class="w-5 h-5 text-blue-400"></i>
+          </div>
+          <input 
+            type="text" 
+            id="nlp-input" 
+            placeholder="Escribe lo que quieras convertir (ej: '500 m3 a litros', '100 km a millas', '80 kg a lb')..." 
+            class="w-full bg-transparent px-3 py-3 text-white text-sm sm:text-base placeholder-slate-500 focus:outline-none"
+            autocomplete="off"
+          >
+          <button 
+            onclick="ejecutarNLP()" 
+            class="px-5 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm shrink-0 transition-all shadow-lg shadow-blue-500/25 flex items-center gap-1.5"
+          >
+            <span>Convertir</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Chips de Búsqueda Rápida -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mt-3 text-xs text-slate-400">
+        <span class="font-semibold text-slate-500">Ejemplos:</span>
+        <button onclick="buscarEjemplo('100 m3 a litros')" class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-white/5 hover:border-blue-500/40 hover:text-white transition-colors">100 m3 a litros</button>
+        <button onclick="buscarEjemplo('100 km a millas')" class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-white/5 hover:border-blue-500/40 hover:text-white transition-colors">100 km a millas</button>
+        <button onclick="buscarEjemplo('50 metros cubicos a km')" class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-white/5 hover:border-blue-500/40 hover:text-white transition-colors">50 m³ a km</button>
+        <button onclick="buscarEjemplo('75 kg a libras')" class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-white/5 hover:border-blue-500/40 hover:text-white transition-colors">75 kg a libras</button>
+        <button onclick="buscarEjemplo('25 psi a bar')" class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-white/5 hover:border-blue-500/40 hover:text-white transition-colors">25 psi a bar</button>
+      </div>
+
+      <!-- Tarjeta Flotante de Resultado NLP -->
+      <div id="nlp-result-box" class="hidden mt-4 p-5 rounded-2xl bg-gradient-to-r from-blue-950/80 via-slate-900 to-indigo-950/80 border border-blue-500/40 text-left shadow-2xl animate-fade-in">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-400" id="nlp-categoria">Categoría</span>
+          <span class="text-xs text-slate-400" id="nlp-simbolo">Resultado Oficial</span>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+          <div class="text-2xl sm:text-3xl font-black text-white" id="nlp-texto-resultado">
+            0 = 0
+          </div>
+          <button onclick="copiarResultadoNLP()" class="self-start sm:self-auto text-xs px-3 py-1.5 rounded-lg bg-blue-500/20 text-blue-300 border border-blue-500/30 hover:bg-blue-500/30 flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span id="btn-copy-label">Copiar</span>
+          </button>
+        </div>
+        <div class="mt-2 text-xs text-slate-300" id="nlp-detalle-formula"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MAIN CONTAINER -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-16">
+
+  <!-- ==================== BANNER DESTACADO: M³ A KM (INGENIERÍA & TUBERÍAS) ==================== -->
+  <section class="glass-card rounded-3xl p-6 sm:p-8 border-indigo-500/30 relative overflow-hidden shadow-2xl">
+    <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    
+    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold mb-3 border border-indigo-500/30">
+          <span>🎯 Caso Especial de Ingeniería</span>
+          <span>•</span>
+          <span>Volumen vs Distancia</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+          ¿Cómo convertir Metros Cúbicos (m³) a Kilómetros (km)?
+        </h2>
+        <p class="mt-2 text-slate-300 text-sm leading-relaxed">
+          Técnicamente, el <strong>m³</strong> es volumen y el <strong>km</strong> es longitud. Hay dos formas de relacionarlos: como volumen absoluto (<strong class="text-indigo-400">1 km³ = 1.000.000.000 m³</strong>) o calculando <strong class="text-indigo-400">cuántos kilómetros de tubería o canal</strong> llena un volumen determinado de líquido o gas.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto shrink-0">
+        <a href="/metros-cubicos-a-kilometros" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:scale-105 text-white font-bold text-xs sm:text-sm text-center shadow-lg shadow-indigo-500/25 transition-transform flex items-center justify-center gap-2">
+          <span>Abrir Calculadora de Tuberías y m³ a Km</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CALCULADORA MULTI-CATEGORÍA EN VIVO ==================== -->
+  <section id="categorias" class="glass-card rounded-3xl p-6 sm:p-10 border-white/10 shadow-2xl space-y-8">
+    
+    <!-- Encabezado de la Sección -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-6">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-xl">📐</span>
+          <span>Conversor Multidireccional por Categorías</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">Selecciona una categoría para convertir cualquier magnitud al instante.</p>
+      </div>
+    </div>
+
+    <!-- Pestañas de Categorías (10 Categorías) -->
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2" id="tabs-categorias-container">
+      <!-- Se inyectan dinámicamente con JS o EJS -->
+    </div>
+
+    <!-- Bloque Interactivo de Conversión (De -> A) -->
+    <div class="p-6 sm:p-8 rounded-2xl bg-slate-900/90 border border-white/10 shadow-xl space-y-6">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-11 gap-4 items-center">
+        
+        <!-- LADO ORIGEN (DESDE) -->
+        <div class="lg:col-span-5 space-y-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">
+            Cantidad a Convertir
+          </label>
+          <div class="space-y-2">
+            <input 
+              type="number" 
+              id="calc-input-valor" 
+              value="1" 
+              step="any"
+              class="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-white/10 text-white font-black text-xl sm:text-2xl focus:outline-none focus:border-blue-500 transition-colors"
+            >
+            <select 
+              id="calc-select-de" 
+              class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-white/10 text-white font-semibold text-sm focus:outline-none focus:border-blue-500"
+            ></select>
+          </div>
+        </div>
+
+        <!-- BOTÓN DE INTERCAMBIO (SWAP) -->
+        <div class="lg:col-span-1 flex justify-center py-2 lg:py-0">
+          <button 
+            onclick="intercambiarUnidades()" 
+            title="Intercambiar unidades" 
+            class="w-12 h-12 rounded-2xl bg-blue-600/20 border border-blue-500/40 text-blue-400 hover:bg-blue-600 hover:text-white flex items-center justify-center transition-all shadow-lg hover:scale-110 active:scale-95"
+          >
+            <i data-lucide="arrow-left-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- LADO DESTINO (HACIA) -->
+        <div class="lg:col-span-5 space-y-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">
+            Resultado Convertido
+          </label>
+          <div class="space-y-2">
+            <div 
+              id="calc-output-valor" 
+              class="w-full px-4 py-3.5 rounded-xl bg-slate-950/80 border border-blue-500/30 text-blue-400 font-black text-xl sm:text-2xl truncate flex items-center justify-between"
+            >
+              <span id="calc-res-num">0</span>
+              <button onclick="copiarResultado()" class="text-xs text-slate-400 hover:text-white p-1" title="Copiar resultado">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <select 
+              id="calc-select-a" 
+              class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-white/10 text-white font-semibold text-sm focus:outline-none focus:border-blue-500"
+            ></select>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Fórmula y Desglose Matemático -->
+      <div class="p-4 rounded-xl bg-slate-950 border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-bold text-[11px]">Fórmula</span>
+          <span id="calc-formula-texto" class="text-slate-300 font-mono font-medium">1 = 1</span>
+        </div>
+        <div id="calc-relacion-directa" class="text-slate-400">
+          Factor de conversión estándar
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Grilla de Equivalencias Múltiples Simultáneas -->
+    <div class="space-y-3">
+      <h3 class="text-sm font-bold text-white flex items-center gap-2">
+        <i data-lucide="layers" class="w-4 h-4 text-blue-400"></i>
+        <span>Equivalencias Simultáneas en otras unidades de la misma categoría:</span>
+      </h3>
+      <div id="grid-equivalencias" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+        <!-- Rellenado por JavaScript -->
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ==================== BANNER COMUNIDAD TELEGRAM ==================== -->
+  <section class="p-6 rounded-3xl bg-gradient-to-r from-sky-950/70 via-slate-900 to-indigo-950/70 border border-sky-500/30 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-2xl">
+    <div class="flex items-center gap-4 text-left">
+      <div class="w-14 h-14 rounded-2xl bg-sky-500/20 text-sky-400 flex items-center justify-center font-black text-2xl shrink-0 border border-sky-500/30">
+        ✈️
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h3 class="text-base sm:text-lg font-bold text-white">Canal Oficial de Telegram AppzPlay</h3>
+          <span class="text-[10px] bg-sky-500/20 text-sky-400 border border-sky-500/30 px-2 py-0.5 rounded-full font-bold">Oficial</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+          Únete a la comunidad de AppzPlay: recibe cotizaciones en vivo del Dólar TRM, alertas de herramientas de cálculo y utilidades directas en tu teléfono.
+        </p>
+      </div>
+    </div>
+    <a href="https://t.me/+hLULrDoazSwzNWNh" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs sm:text-sm shrink-0 transition-all shadow-lg shadow-sky-600/30 flex items-center gap-2 hover:scale-105">
+      <span>Unirme a Telegram</span>
+      <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+    </a>
+  </section>
+
+  <!-- ==================== TABLAS DE REFERENCIA Y PREGUNTAS FRECUENTES ==================== -->
+  <section class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs sm:text-sm">
+    
+    <div class="p-6 rounded-2xl bg-slate-900/60 border border-white/5 space-y-3">
+      <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold text-lg mb-2">
+        💧
+      </div>
+      <h3 class="font-bold text-white text-base">Volumen y Capacidad</h3>
+      <p class="text-slate-400 leading-relaxed">
+        El <strong>metro cúbico (m³)</strong> es la unidad estándar de volumen del SI. Equivale a exactamente <strong>1.000 litros</strong> o aproximadamente <strong>264.17 galones americanos</strong>.
+      </p>
+      <a href="/metros-cubicos-a-litros" class="inline-flex items-center gap-1 text-blue-400 hover:underline font-semibold pt-2">
+        <span>Ver tabla m³ a Litros</span> &rarr;
+      </a>
+    </div>
+
+    <div class="p-6 rounded-2xl bg-slate-900/60 border border-white/5 space-y-3">
+      <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-lg mb-2">
+        🚗
+      </div>
+      <h3 class="font-bold text-white text-base">Distancias Terrestres</h3>
+      <p class="text-slate-400 leading-relaxed">
+        <strong>1 kilómetro (km)</strong> equivale a <strong>0.621371 millas (mi)</strong>. Por convención inversa, <strong>1 milla</strong> es igual a <strong>1.60934 kilómetros</strong> o 1.609,34 metros.
+      </p>
+      <a href="/kilometros-a-millas" class="inline-flex items-center gap-1 text-indigo-400 hover:underline font-semibold pt-2">
+        <span>Ver tabla km a Millas</span> &rarr;
+      </a>
+    </div>
+
+    <div class="p-6 rounded-2xl bg-slate-900/60 border border-white/5 space-y-3">
+      <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center font-bold text-lg mb-2">
+        ⚖️
+      </div>
+      <h3 class="font-bold text-white text-base">Masa y Peso</h3>
+      <p class="text-slate-400 leading-relaxed">
+        <strong>1 kilogramo (kg)</strong> internacional equivale exactamente a <strong>2.20462 libras avoirdupois (lb)</strong>. En Colombia, en mercados tradicionales se usa la libra colombiana de 500 gramos.
+      </p>
+      <a href="/kilos-a-libras" class="inline-flex items-center gap-1 text-purple-400 hover:underline font-semibold pt-2">
+        <span>Ver tabla Kilos a Libras</span> &rarr;
+      </a>
+    </div>
+
+  </section>
+
+</main>
+
+<%- include('partials/footer') %>
+
+<!-- SCRIPTS DE INTERACCIÓN DEL CONVERSOR -->
+<script>
+  let categoriaActual = 'volumen';
+
+  // Renderizar pestañas de categorías
+  function inicializarTabs() {
+    const container = document.getElementById('tabs-categorias-container');
+    container.innerHTML = '';
+
+    const keys = Object.keys(ConvertEngine.CATEGORIAS);
+    keys.forEach(k => {
+      const cat = ConvertEngine.CATEGORIAS[k];
+      const btn = document.createElement('button');
+      btn.id = `tab-cat-${k}`;
+      btn.onclick = () => seleccionarCategoria(k);
+      
+      const activeClass = (k === categoriaActual) 
+        ? "p-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/20 border border-blue-400/40"
+        : "p-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2 bg-slate-800/60 text-slate-400 hover:text-white border border-white/5 hover:border-white/20 transition-all";
+      
+      btn.className = activeClass;
+      btn.innerHTML = `<span>${cat.nombre}</span>`;
+      container.appendChild(btn);
+    });
+  }
+
+  function seleccionarCategoria(k) {
+    categoriaActual = k;
+    inicializarTabs();
+    poblarSelectores();
+    recalcular();
+  }
+
+  function poblarSelectores() {
+    const cat = ConvertEngine.CATEGORIAS[categoriaActual];
+    const selDe = document.getElementById('calc-select-de');
+    const selA = document.getElementById('calc-select-a');
+
+    selDe.innerHTML = '';
+    selA.innerHTML = '';
+
+    const uKeys = Object.keys(cat.unidades);
+    uKeys.forEach((uk, idx) => {
+      const u = cat.unidades[uk];
+      const optDe = new Option(`${u.nombre} (${u.simbolo})`, uk);
+      const optA = new Option(`${u.nombre} (${u.simbolo})`, uk);
+      selDe.add(optDe);
+      selA.add(optA);
+    });
+
+    // Valores por defecto inteligentes
+    if (uKeys.length > 1) {
+      selDe.selectedIndex = 0;
+      selA.selectedIndex = 1;
+    }
+  }
+
+  function recalcular() {
+    const val = document.getElementById('calc-input-valor').value;
+    const de = document.getElementById('calc-select-de').value;
+    const a = document.getElementById('calc-select-a').value;
+
+    const res = ConvertEngine.convertir(val, categoriaActual, de, a);
+    const formRes = ConvertEngine.formatearNumero(res);
+
+    document.getElementById('calc-res-num').textContent = formRes;
+
+    // Actualizar fórmula
+    const cat = ConvertEngine.CATEGORIAS[categoriaActual];
+    const uDe = cat.unidades[de];
+    const uA = cat.unidades[a];
+
+    if (uDe && uA) {
+      const factorDirecto = ConvertEngine.convertir(1, categoriaActual, de, a);
+      document.getElementById('calc-formula-texto').textContent = `1 ${uDe.simbolo} = ${ConvertEngine.formatearNumero(factorDirecto)} ${uA.simbolo}`;
+      document.getElementById('calc-relacion-directa').textContent = `${ConvertEngine.formatearNumero(parseFloat(val) || 0)} ${uDe.simbolo} = ${formRes} ${uA.simbolo}`;
+    }
+
+    renderEquivalenciasMultiples(val, de);
+  }
+
+  function intercambiarUnidades() {
+    const selDe = document.getElementById('calc-select-de');
+    const selA = document.getElementById('calc-select-a');
+    const temp = selDe.value;
+    selDe.value = selA.value;
+    selA.value = temp;
+    recalcular();
+  }
+
+  function renderEquivalenciasMultiples(val, deUnidad) {
+    const grid = document.getElementById('grid-equivalencias');
+    grid.innerHTML = '';
+
+    const cat = ConvertEngine.CATEGORIAS[categoriaActual];
+    const uKeys = Object.keys(cat.unidades).filter(k => k !== deUnidad).slice(0, 8);
+
+    uKeys.forEach(uk => {
+      const u = cat.unidades[uk];
+      const conv = ConvertEngine.convertir(val, categoriaActual, deUnidad, uk);
+      
+      const card = document.createElement('div');
+      card.className = "p-3 rounded-xl bg-slate-950/70 border border-white/5 space-y-1";
+      card.innerHTML = `
+        <div class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">${u.nombre}</div>
+        <div class="text-sm font-extrabold text-slate-100 truncate">${ConvertEngine.formatearNumero(conv)} <span class="text-blue-400 font-bold">${u.simbolo}</span></div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function copiarResultado() {
+    const res = document.getElementById('calc-res-num').textContent;
+    navigator.clipboard.writeText(res).then(() => {
+      alert('Resultado copiado al portapapeles: ' + res);
+    });
+  }
+
+  // Buscador NLP
+  function ejecutarNLP() {
+    const q = document.getElementById('nlp-input').value;
+    const res = ConvertEngine.parsearQueryNatural(q);
+    const box = document.getElementById('nlp-result-box');
+
+    if (!res) {
+      alert("No pudimos reconocer la consulta. Intenta algo como: '100 m3 a litros', '50 km a millas', '10 kg a libras'.");
+      box.classList.add('hidden');
+      return;
+    }
+
+    if (res.especialTuberia) {
+      window.location.href = `/metros-cubicos-a-kilometros?volumen=${res.valor || 100}`;
+      return;
+    }
+
+    box.classList.remove('hidden');
+    document.getElementById('nlp-categoria').textContent = res.categoria;
+    document.getElementById('nlp-texto-resultado').textContent = `${ConvertEngine.formatearNumero(res.valorOriginal)} ${res.simboloDe} = ${res.resultadoFormateado} ${res.simboloA}`;
+    document.getElementById('nlp-detalle-formula').textContent = `Conversión exacta de ${res.unidadDe} a ${res.unidadA}.`;
+    
+    // Sincronizar con el convertidor principal
+    seleccionarCategoria(res.categoriaKey);
+    document.getElementById('calc-input-valor').value = res.valorOriginal;
+    document.getElementById('calc-select-de').value = res.keyDe;
+    document.getElementById('calc-select-a').value = res.keyA;
+    recalcular();
+  }
+
+  function buscarEjemplo(texto) {
+    document.getElementById('nlp-input').value = texto;
+    ejecutarNLP();
+  }
+
+  function copiarResultadoNLP() {
+    const txt = document.getElementById('nlp-texto-resultado').textContent;
+    navigator.clipboard.writeText(txt).then(() => {
+      document.getElementById('btn-copy-label').textContent = '¡Copiado!';
+      setTimeout(() => { document.getElementById('btn-copy-label').textContent = 'Copiar'; }, 2000);
+    });
+  }
+
+  // Event Listeners
+  document.getElementById('calc-input-valor').addEventListener('input', recalcular);
+  document.getElementById('calc-select-de').addEventListener('change', recalcular);
+  document.getElementById('calc-select-a').addEventListener('change', recalcular);
+  document.getElementById('nlp-input').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') ejecutarNLP();
+  });
+
+  // Inicialización al cargar página
+  inicializarTabs();
+  poblarSelectores();
+  recalcular();
+</script>

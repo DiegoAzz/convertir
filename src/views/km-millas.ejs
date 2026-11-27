@@ -1,0 +1,63 @@
+<%- include('partials/header') %>
+
+<section class="py-12 text-center max-w-4xl mx-auto px-4">
+  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-semibold mb-4">
+    <span>🚗</span> Distancia y Velocidad
+  </div>
+  <h1 class="text-3xl sm:text-5xl font-black text-white">Convertir Kilómetros (km) a Millas (mi)</h1>
+  <p class="mt-3 text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">Calculadora instantánea de distancias terrestres y velocidades de carretera.</p>
+</section>
+
+<main class="max-w-4xl mx-auto px-4 pb-20 space-y-10">
+  <div class="glass-card rounded-3xl p-6 sm:p-8 border-indigo-500/30 shadow-2xl">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+      <div class="space-y-2">
+        <label class="block text-xs font-bold uppercase text-slate-400">Kilómetros (km)</label>
+        <input type="number" id="input-km" value="100" step="any" class="w-full px-4 py-3.5 rounded-xl bg-slate-900 border border-white/10 text-white font-black text-2xl focus:outline-none focus:border-indigo-500">
+      </div>
+      <div class="space-y-2">
+        <label class="block text-xs font-bold uppercase text-slate-400">Resultado en Millas (mi)</label>
+        <div class="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-indigo-500/30 text-indigo-400 font-black text-2xl" id="output-millas">
+          62.14 mi
+        </div>
+      </div>
+    </div>
+    <div class="mt-4 p-3 rounded-xl bg-slate-950 border border-white/5 text-xs text-slate-400 font-mono">
+      Fórmula: Millas = Kilómetros × 0.621371 (o dividido entre 1.60934)
+    </div>
+  </div>
+
+  <div class="glass-card rounded-3xl p-6 sm:p-8 border-white/10 space-y-4">
+    <h3 class="text-xl font-bold text-white">Equivalencias de Velocidad y Carretera</h3>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm text-slate-300">
+        <thead class="bg-slate-900 text-xs uppercase font-bold text-slate-400">
+          <tr>
+            <th class="p-3">Kilómetros (km / km/h)</th>
+            <th class="p-3">Millas (mi / mph)</th>
+            <th class="p-3">Referencia</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/5 font-mono text-xs">
+          <tr><td class="p-3">50 km/h</td><td class="p-3 font-bold text-white">31.07 mph</td><td>Límite urbano residencial</td></tr>
+          <tr><td class="p-3">80 km/h</td><td class="p-3 font-bold text-white">49.71 mph</td><td>Vía rápida / avenidas</td></tr>
+          <tr><td class="p-3">100 km/h</td><td class="p-3 font-bold text-indigo-400">62.14 mph</td><td>Carretera estándar nacional</td></tr>
+          <tr><td class="p-3">120 km/h</td><td class="p-3 font-bold text-white">74.56 mph</td><td>Autopista de alta velocidad</td></tr>
+          <tr><td class="p-3">500 km</td><td class="p-3 font-bold text-white">310.69 mi</td><td>Bogotá a Medellín (~420 km)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>
+
+<script>
+  function calc() {
+    const km = parseFloat(document.getElementById('input-km').value) || 0;
+    const mi = km * 0.621371192;
+    document.getElementById('output-millas').textContent = `${ConvertEngine.formatearNumero(mi)} mi`;
+  }
+  document.getElementById('input-km').addEventListener('input', calc);
+  calc();
+</script>

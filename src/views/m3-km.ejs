@@ -1,0 +1,232 @@
+<%- include('partials/header') %>
+
+<!-- HERO -->
+<section class="py-12 sm:py-16 text-center relative overflow-hidden">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-semibold mb-4">
+      <span>📐</span> Ingeniería Hidráulica, Tuberías y Volumen
+    </div>
+    
+    <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
+      Convertir Metros Cúbicos (m³) <br class="hidden sm:inline">
+      <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400">
+        a Kilómetros (km)
+      </span>
+    </h1>
+    
+    <p class="mt-4 text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+      Aprende la diferencia entre volumen y longitud, y utiliza nuestra calculadora especializada para determinar cuántos kilómetros de tubería o canal llena un volumen de metros cúbicos.
+    </p>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-12">
+
+  <!-- ==================== CALCULADORA 1: TUBERÍAS Y DUCTOS (VOLUMEN -> LONGITUD KM) ==================== -->
+  <section class="glass-card rounded-3xl p-6 sm:p-10 border-indigo-500/30 shadow-2xl space-y-6">
+    <div class="flex items-center gap-3 border-b border-white/10 pb-4">
+      <span class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 font-black flex items-center justify-center text-lg">1</span>
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Calculadora de Longitud de Tubería (m³ a km lineales)</h2>
+        <p class="text-xs text-slate-400">Calcula cuántos kilómetros (km) recorre o llena un volumen de líquido o gas según el diámetro del ducto.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+      
+      <!-- ENTRADAS -->
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+            Volumen de Fluido o Gas (m³)
+          </label>
+          <div class="relative">
+            <input 
+              type="number" 
+              id="tub-volumen" 
+              value="500" 
+              step="any"
+              class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-white/10 text-white font-bold text-lg focus:outline-none focus:border-indigo-500"
+            >
+            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">m³</span>
+          </div>
+          <div class="flex gap-2 mt-2 text-xs">
+            <button onclick="setVol(50)" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">50 m³</button>
+            <button onclick="setVol(200)" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">200 m³</button>
+            <button onclick="setVol(1000)" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">1.000 m³</button>
+            <button onclick="setVol(5000)" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">5.000 m³</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+            Diámetro Interior de la Tubería
+          </label>
+          <div class="grid grid-cols-3 gap-2">
+            <div class="col-span-2">
+              <input 
+                type="number" 
+                id="tub-diametro" 
+                value="12" 
+                step="any"
+                class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-white/10 text-white font-bold text-lg focus:outline-none focus:border-indigo-500"
+              >
+            </div>
+            <div>
+              <select 
+                id="tub-unidad-diametro" 
+                class="w-full px-3 py-3 rounded-xl bg-slate-800 border border-white/10 text-white font-semibold text-sm focus:outline-none focus:border-indigo-500"
+              >
+                <option value="in" selected>Pulgadas (in)</option>
+                <option value="cm">Centímetros (cm)</option>
+                <option value="mm">Milímetros (mm)</option>
+                <option value="m">Metros (m)</option>
+              </select>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1">Ej: 4 pulgadas (casa), 12 pulgadas (acueducto), 24 pulgadas (oleoducto).</p>
+        </div>
+      </div>
+
+      <!-- RESULTADO -->
+      <div class="p-6 rounded-2xl bg-gradient-to-br from-indigo-950/60 to-slate-950 border border-indigo-500/30 space-y-4 shadow-xl">
+        <span class="text-xs font-bold text-indigo-400 uppercase tracking-widest block">Longitud Calculada de Tubería</span>
+        
+        <div>
+          <div class="text-3xl sm:text-4xl font-black text-white" id="tub-res-km">0.00 km</div>
+          <div class="text-sm font-semibold text-slate-300 mt-0.5" id="tub-res-m">0 metros</div>
+        </div>
+
+        <div class="pt-4 border-t border-white/10 space-y-2 text-xs">
+          <div class="flex justify-between text-slate-300">
+            <span>Área de Sección:</span>
+            <strong class="text-white" id="tub-res-area">0 m²</strong>
+          </div>
+          <div class="flex justify-between text-slate-300">
+            <span>Volumen en Litros:</span>
+            <strong class="text-white" id="tub-res-litros">0 L</strong>
+          </div>
+          <div class="flex justify-between text-slate-300">
+            <span>Equivalente en Galones US:</span>
+            <strong class="text-white" id="tub-res-galones">0 gal</strong>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-900 border border-white/5 text-[11px] font-mono text-indigo-300" id="tub-res-formula">
+          L = V / A
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== CALCULADORA 2: CONVERSIÓN VOLUMÉTRICA PURA (M³ A KM³) ==================== -->
+  <section class="glass-card rounded-3xl p-6 sm:p-10 border-white/10 shadow-2xl space-y-6">
+    <div class="flex items-center gap-3 border-b border-white/10 pb-4">
+      <span class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 font-black flex items-center justify-center text-lg">2</span>
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Conversión Volumétrica Directa (m³ a km³ cúbicos)</h2>
+        <p class="text-xs text-slate-400">Conversión pura entre unidades de volumen del Sistema Internacional.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+      <div class="p-6 rounded-2xl bg-slate-900 border border-white/10 space-y-3">
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Ingresar Metros Cúbicos (m³)</label>
+        <input 
+          type="number" 
+          id="vol-input-m3" 
+          value="1000000" 
+          class="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-white/10 text-white font-bold text-xl focus:outline-none focus:border-blue-500"
+        >
+        <p class="text-xs text-slate-400">1 km³ equivale a 1.000 millones de m³ (10⁹ m³).</p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-slate-900 border border-blue-500/20 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Resultado en Kilómetros Cúbicos (km³)</span>
+        <div class="text-2xl sm:text-3xl font-black text-white truncate" id="vol-res-km3">0.001 km³</div>
+        <div class="text-xs text-slate-400" id="vol-res-cientifico">1e-3 km³</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GUÍA EXPLICATIVA: ¿POR QUÉ NO SON LO MISMO? ==================== -->
+  <section class="glass-card rounded-3xl p-6 sm:p-10 border-white/10 shadow-2xl space-y-6 text-sm text-slate-300 leading-relaxed">
+    <h3 class="text-2xl font-bold text-white">Explicación Física: Volumen (m³) vs Longitud (km)</h3>
+    
+    <p>
+      En física y metrología dimensional, <strong>el metro cúbico (m³) y el kilómetro (km) miden propiedades físicas diferentes</strong>:
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 text-xs">
+      <div class="p-5 rounded-2xl bg-slate-900 border border-blue-500/20 space-y-2">
+        <h4 class="font-bold text-white text-sm text-blue-400">📦 Metro Cúbico (m³) — Dimensión: [L³]</h4>
+        <p>Mide el espacio tridimensional que ocupa un cuerpo (largo × ancho × alto). Se utiliza para líquidos, gases, tierra o áridos.</p>
+        <p class="text-slate-400">1 m³ = 1.000 Litros = 264.17 Galones.</p>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-slate-900 border border-indigo-500/20 space-y-2">
+        <h4 class="font-bold text-white text-sm text-indigo-400">📏 Kilómetro (km) — Dimensión: [L]</h4>
+        <p>Mide la distancia lineal unidimensional entre dos puntos en el espacio.</p>
+        <p class="text-slate-400">1 km = 1.000 metros = 0.621371 millas.</p>
+      </div>
+    </div>
+
+    <h4 class="text-lg font-bold text-white pt-4">¿Cómo se conectan en proyectos reales de ingeniería?</h4>
+    <p>
+      Para conectar ambas magnitudes se requiere un <strong>área de sección transversal</strong> ($A$). Si una empresa de acueducto necesita transportar 5.000 m³ de agua a través de un tubo de 12 pulgadas (0.3048 m de diámetro), el área de la tubería es $0.073 \text{ m}^2$. Por tanto, los 5.000 m³ llenarán exactamente <strong>68.52 kilómetros</strong> lineales de esa tubería.
+    </p>
+
+    <div class="text-center pt-4">
+      <a href="/" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-lg shadow-blue-500/20 transition-all">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>Volver al Conversor Universal de 10 Categorías</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<%- include('partials/footer') %>
+
+<script>
+  function calcularTuberia() {
+    const vol = document.getElementById('tub-volumen').value;
+    const diam = document.getElementById('tub-diametro').value;
+    const unidad = document.getElementById('tub-unidad-diametro').value;
+
+    const res = ConvertEngine.calcularM3aKmTuberia(vol, diam, unidad);
+    if (res.error) {
+      document.getElementById('tub-res-km').textContent = "Valor inválido";
+      return;
+    }
+
+    document.getElementById('tub-res-km').textContent = `${ConvertEngine.formatearNumero(res.longitudKm)} km`;
+    document.getElementById('tub-res-m').textContent = `${ConvertEngine.formatearNumero(res.longitudMetros)} metros de tubería`;
+    document.getElementById('tub-res-area').textContent = `${ConvertEngine.formatearNumero(res.areaM2)} m²`;
+    document.getElementById('tub-res-litros').textContent = `${ConvertEngine.formatearNumero(res.volumenM3 * 1000)} L`;
+    document.getElementById('tub-res-galones').textContent = `${ConvertEngine.formatearNumero(res.volumenM3 * 264.172)} gal`;
+    document.getElementById('tub-res-formula').textContent = res.formula;
+  }
+
+  function setVol(v) {
+    document.getElementById('tub-volumen').value = v;
+    calcularTuberia();
+  }
+
+  function calcularVolumenPuro() {
+    const m3 = parseFloat(document.getElementById('vol-input-m3').value) || 0;
+    const km3 = m3 / 1e9;
+    document.getElementById('vol-res-km3').textContent = `${ConvertEngine.formatearNumero(km3)} km³`;
+    document.getElementById('vol-res-cientifico').textContent = `${km3.toExponential(4)} km³`;
+  }
+
+  document.getElementById('tub-volumen').addEventListener('input', calcularTuberia);
+  document.getElementById('tub-diametro').addEventListener('input', calcularTuberia);
+  document.getElementById('tub-unidad-diametro').addEventListener('change', calcularTuberia);
+  document.getElementById('vol-input-m3').addEventListener('input', calcularVolumenPuro);
+
+  calcularTuberia();
+  calcularVolumenPuro();
+</script>

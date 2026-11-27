@@ -1,0 +1,49 @@
+<%- include('partials/header') %>
+
+<section class="py-12 text-center max-w-4xl mx-auto px-4">
+  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-400 text-xs font-semibold mb-4">
+    <span>⚖️</span> Masa y Peso
+  </div>
+  <h1 class="text-3xl sm:text-5xl font-black text-white">Convertir Kilogramos (kg) a Libras (lb)</h1>
+  <p class="mt-3 text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">Conversión exacta internacional y comparativa con la libra tradicional colombiana.</p>
+</section>
+
+<main class="max-w-4xl mx-auto px-4 pb-20 space-y-10">
+  <div class="glass-card rounded-3xl p-6 sm:p-8 border-purple-500/30 shadow-2xl">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+      <div class="space-y-2">
+        <label class="block text-xs font-bold uppercase text-slate-400">Kilogramos (kg)</label>
+        <input type="number" id="input-kg" value="70" step="any" class="w-full px-4 py-3.5 rounded-xl bg-slate-900 border border-white/10 text-white font-black text-2xl focus:outline-none focus:border-purple-500">
+      </div>
+      <div class="space-y-2">
+        <label class="block text-xs font-bold uppercase text-slate-400">Libras Internacionales (lb)</label>
+        <div class="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-purple-500/30 text-purple-400 font-black text-2xl" id="output-libras">
+          154.32 lb
+        </div>
+      </div>
+    </div>
+    <div class="mt-4 p-3 rounded-xl bg-slate-950 border border-white/5 text-xs text-slate-400 font-mono">
+      Fórmula: Libras (lb) = Kilogramos × 2.20462
+    </div>
+  </div>
+
+  <div class="glass-card rounded-3xl p-6 sm:p-8 border-white/10 space-y-4">
+    <h3 class="text-xl font-bold text-white">¿Sabías qué? Libra Internacional vs Libra Colombiana</h3>
+    <p class="text-slate-300 text-sm leading-relaxed">
+      • <strong>Libra Internacional (avoirdupois):</strong> Equivale a <strong>453.59 gramos</strong> (1 kg = 2.2046 lb). Se usa en aviación, gimnasio, comercio exterior y pesas de boxeo.<br>
+      • <strong>Libra Colombiana / Latinoamericana de mercado:</strong> Por costumbre comercial en plazas de mercado equivale a exactamente <strong>500 gramos</strong> (1 kg = 2 libras redondas).
+    </p>
+  </div>
+</main>
+
+<%- include('partials/footer') %>
+
+<script>
+  function calc() {
+    const kg = parseFloat(document.getElementById('input-kg').value) || 0;
+    const lb = kg * 2.20462262;
+    document.getElementById('output-libras').textContent = `${ConvertEngine.formatearNumero(lb)} lb`;
+  }
+  document.getElementById('input-kg').addEventListener('input', calc);
+  calc();
+</script>

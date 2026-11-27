@@ -1,0 +1,26 @@
+{
+  "name": "convertirplay",
+  "version": "1.0.0",
+  "description": "ConvertirPlay — Conversor Universal de Unidades y Medidas (Volumen, Metros Cúbicos a Km, Longitud, Peso y más)",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": [
+    "conversor",
+    "convertir",
+    "unidades",
+    "metros cubicos a km",
+    "m3 a km",
+    "calculadora medidas",
+    "appzplay"
+  ],
+  "author": "AppzPlay",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^4.22.3"
+  }
+}
