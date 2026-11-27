@@ -248,6 +248,8 @@ function calcularM3aKmTuberia(m3, diametroValor, diametroUnidad, densidadKgM3 = 
  * Masa (kg) = Volumen (m³) × Densidad (kg/m³)
  */
 const MATERIALES_DENSIDAD = {
+  gn_a_glp: { nombre: "🔥 Gas Natural a GLP (CREG: 1 m³ GN = 0.77 kg GLP)", densidad: 0.77, icono: "🔥", desc: "1 m³ Gas Natural = 0.77 kg GLP (Norma CREG/UPME)" },
+  glp_vapor: { nombre: "💨 GLP Fase Vapor a Líquido (1 m³ = 1.96 kg)", densidad: 1.96, icono: "💨", desc: "1 m³ GLP Vapor = 1.96 kg GLP Líquido" },
   agua: { nombre: "Agua dulce estándar", densidad: 1000, icono: "💧", desc: "1 m³ = 1.000 kg (1 Tonelada)" },
   agua_mar: { nombre: "Agua salada / de mar", densidad: 1025, icono: "🌊", desc: "1 m³ = 1.025 kg" },
   concreto: { nombre: "Concreto / Hormigón armado", densidad: 2400, icono: "🏗️", desc: "1 m³ = 2.400 kg (2.4 Ton)" },
@@ -259,7 +261,7 @@ const MATERIALES_DENSIDAD = {
   diesel: { nombre: "Combustible Diésel / ACPM", densidad: 850, icono: "⛽", desc: "1 m³ = 850 kg" },
   gasolina: { nombre: "Gasolina corriente", densidad: 740, icono: "⛽", desc: "1 m³ = 740 kg" },
   petroleo: { nombre: "Petróleo crudo promedio", densidad: 870, icono: "🛢️", desc: "1 m³ = 870 kg" },
-  glp: { nombre: "Gas GLP líquido (Propano/Butano)", densidad: 540, icono: "🔥", desc: "1 m³ = 540 kg" },
+  glp_liquido: { nombre: "Gas GLP líquido puro (Propano/Butano)", densidad: 540, icono: "🛢️", desc: "1 m³ líquido = 540 kg" },
   acero: { nombre: "Acero estructural / Hierro", densidad: 7850, icono: "🔩", desc: "1 m³ = 7.850 kg (7.85 Ton)" },
   madera: { nombre: "Madera de pino", densidad: 500, icono: "🪵", desc: "1 m³ = 500 kg" },
   asfalto: { nombre: "Asfalto pavimentación", densidad: 2300, icono: "🛣️", desc: "1 m³ = 2.300 kg (2.3 Ton)" }
@@ -279,6 +281,73 @@ function calcularM3aKg(m3, densidad = 1000) {
     toneladas: toneladas,
     libras: libras,
     formula: `${vol} m³ × ${den} kg/m³ = ${kg.toLocaleString('es-CO')} kg (${toneladas.toLocaleString('es-CO')} Toneladas)`
+  };
+}
+
+/**
+ * CONVERSIÓN ESPECIALIZADA PARA LA INDUSTRIA DEL GAS:
+ * Metros Cúbicos (m³) de Gas Natural a Kilogramos (kg) de GLP
+ *
+ * Basado en la equivalencia energética estándar oficial (CREG / MinEnergía / UPME):
+ * - Poder Calorífico Superior Gas Natural: ~38.000 kJ/m³ (9.080 kcal/m³)
+ * - Poder Calorífico Superior GLP Comercial: ~49.300 kJ/kg (11.780 kcal/kg)
+ *
+ * Factores de conversión oficiales:
+ * • 1 m³ de Gas Natural = 0.77 kg de GLP
+ * • 1 kg de GLP = 1.30 m³ de Gas Natural
+ *
+ * En fase vapor de GLP puro:
+ * • 1 m³ de GLP gaseoso = ~1.96 kg de GLP líquido
+ * • 1 kg de GLP = ~0.51 m³ de GLP vapor
+ */
+function calcularGasNaturalAGlp(m3GasNatural, tipoCalculo = 'energia') {
+  const m3 = parseFloat(m3GasNatural) || 0;
+  let factor = 0.77; // Factor energético estándar de la industria
+
+  if (tipoCalculo === 'vapor') {
+    factor = 1.96; // 1 m³ de GLP gaseoso pesa ~1.96 kg líquido
+  }
+
+  const kgGlp = m3 * factor;
+  const librasGlp = kgGlp * 2.20462262;
+  const galonesGlp = kgGlp / 1.96; // 1 galón de GLP líquido pesa ~1.96 kg (densidad 0.52 kg/L)
+
+  // Equivalencia comercial en cilindros de gas
+  const cilindros33lb = librasGlp / 33; // Cilindro estándar 15 kg (33 lb)
+  const cilindros40lb = librasGlp / 40; // Cilindro estándar 18 kg (40 lb)
+  const cilindros100lb = librasGlp / 100; // Cilindro industrial 45 kg (100 lb)
+
+  return {
+    m3GasNatural: m3,
+    tipoCalculo: tipoCalculo,
+    factor: factor,
+    kgGlp: kgGlp,
+    librasGlp: librasGlp,
+    galonesGlp: galonesGlp,
+    cilindros33lb: cilindros33lb,
+    cilindros40lb: cilindros40lb,
+    cilindros100lb: cilindros100lb,
+    formula: (tipoCalculo === 'energia')
+      ? `${m3} m³ Gas Natural × 0.77 = ${kgGlp.toFixed(2)} kg de GLP (Equivalencia Energética CREG)`
+      : `${m3} m³ GLP Vapor × 1.96 = ${kgGlp.toFixed(2)} kg de GLP Líquido`
+  };
+}
+
+function calcularGlpAGasNatural(kgGlp, tipoCalculo = 'energia') {
+  const kg = parseFloat(kgGlp) || 0;
+  let factor = 1.30; // 1 / 0.77 = 1.30 m³ de GN por cada kg de GLP
+
+  if (tipoCalculo === 'vapor') {
+    factor = 0.51; // 1 / 1.96 = 0.51 m³ de vapor por kg
+  }
+
+  const m3GasNatural = kg * factor;
+  return {
+    kgGlp: kg,
+    m3GasNatural: m3GasNatural,
+    formula: (tipoCalculo === 'energia')
+      ? `${kg} kg GLP × 1.30 = ${m3GasNatural.toFixed(2)} m³ Gas Natural`
+      : `${kg} kg GLP Líquido × 0.51 = ${m3GasNatural.toFixed(2)} m³ GLP Vapor`
   };
 }
 
@@ -415,6 +484,8 @@ if (typeof module !== 'undefined' && module.exports) {
     formatearNumero,
     calcularM3aKmTuberia,
     calcularM3aKg,
+    calcularGasNaturalAGlp,
+    calcularGlpAGasNatural,
     parsearQueryNatural
   };
 } else {
@@ -425,6 +496,8 @@ if (typeof module !== 'undefined' && module.exports) {
     formatearNumero,
     calcularM3aKmTuberia,
     calcularM3aKg,
+    calcularGasNaturalAGlp,
+    calcularGlpAGasNatural,
     parsearQueryNatural
   };
 }

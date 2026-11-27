@@ -46,7 +46,15 @@ app.get('/metros-cubicos-a-kilometros', (req, res) => {
   });
 });
 
-// 2.1 Landing Específica: Metros Cúbicos a Kilogramos (Masa por Densidad)
+// 2.1 Landing Especializada: Gas Natural (m³) a GLP (kg) — Industria de Combustibles y Gases
+app.get(['/gas-natural-a-glp', '/m3-gas-a-kg-glp', '/gas-natural-glp', '/glp'], (req, res) => {
+  res.render('gas-glp', {
+    title: 'Convertir Gas Natural (m³) a GLP (kg) — Calculadora Oficial CREG y UPME',
+    description: 'Calculadora especializada para la industria del gas y GLP. Convierte m³ de Gas Natural a kg de GLP con equivalencia energética CREG (0.77 kg/m³), cilindros de 33 lb, 40 lb, 100 lb y galones.'
+  });
+});
+
+// 2.2 Landing Específica: Metros Cúbicos a Kilogramos (Masa por Densidad)
 app.get(['/metros-cubicos-a-kilogramos', '/m3-a-kg'], (req, res) => {
   res.render('m3-kg', {
     title: 'Convertir Metros Cúbicos (m³) a Kilogramos (kg) y Toneladas — Calculadora',
