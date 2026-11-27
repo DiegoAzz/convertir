@@ -1,54 +1,170 @@
 <%- include('partials/header') %>
 
 <!-- HERO -->
-<section class="py-12 sm:py-16 text-center relative overflow-hidden">
+<section class="py-10 sm:py-14 text-center relative overflow-hidden">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-semibold mb-4">
-      <span>📐</span> Ingeniería Hidráulica, Tuberías, Volumen y Peso
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-semibold mb-3">
+      <span>📐</span> Conversor de Metros Cúbicos
     </div>
     
     <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
       Convertir Metros Cúbicos (m³) <br class="hidden sm:inline">
       <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400">
-        a Kilómetros (km) y Kilogramos (kg)
+        a Kilogramos (kg) y Kilómetros (km)
       </span>
     </h1>
     
-    <p class="mt-4 text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-      Calcula cuántos kilómetros de tubería llena un volumen de m³, cuánto pesa en kilogramos (kg) y toneladas según el material, y la equivalencia en km³ cúbicos.
+    <p class="mt-3 text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+      Convierte tus metros cúbicos (m³) a peso en <strong>Kilogramos (kg)</strong> según el material o calcula cuántos <strong>Kilómetros (km)</strong> de tubería llena ese volumen.
     </p>
 
-    <!-- NAVEGACIÓN RÁPIDA ENTRE HERRAMIENTAS -->
-    <div class="mt-8 flex flex-wrap justify-center gap-2 text-xs font-bold">
-      <a href="#tuberia" class="px-4 py-2 rounded-xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/25 hover:bg-indigo-500 transition-all flex items-center gap-1.5">
-        <span>📏 1. m³ a Km en Tuberías</span>
-      </a>
-      <a href="#kilogramos" class="px-4 py-2 rounded-xl bg-purple-600 text-white shadow-lg shadow-purple-600/25 hover:bg-purple-500 transition-all flex items-center gap-1.5">
-        <span>⚖️ 2. m³ a Kilogramos (kg) y Toneladas</span>
-      </a>
-      <a href="#volumen" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white border border-white/10 hover:border-blue-500/40 transition-all flex items-center gap-1.5">
-        <span>📦 3. m³ a km³ Cúbicos</span>
-      </a>
+    <!-- SELECTOR DE MODO EN EL HERO (IMPOSIBLE DE PERDERSE) -->
+    <div class="mt-8 max-w-xl mx-auto grid grid-cols-2 p-1.5 rounded-2xl bg-slate-900 border border-white/10 shadow-2xl">
+      <button onclick="cambiarModo('kg')" id="btn-modo-kg" class="py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg shadow-purple-500/30 transition-all">
+        <span>⚖️ A Kilogramos (kg)</span>
+      </button>
+      <button onclick="cambiarModo('tuberia')" id="btn-modo-tuberia" class="py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 text-slate-400 hover:text-white transition-all">
+        <span>📏 A Kilómetros (km)</span>
+      </button>
     </div>
   </div>
 </section>
 
 <!-- MAIN CONTENT -->
-<main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-16">
+<main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-12">
 
-  <!-- ==================== SECCIÓN 1: CALCULADORA TUBERÍAS Y DUCTOS (m³ -> km) ==================== -->
-  <section id="tuberia" class="glass-card rounded-3xl p-6 sm:p-10 border-indigo-500/30 shadow-2xl space-y-6">
+  <!-- ==================== MODO 1: METROS CÚBICOS A KILOGRAMOS (kg) & TONELADAS ==================== -->
+  <section id="panel-modo-kg" class="glass-card rounded-3xl p-6 sm:p-10 border-purple-500/40 shadow-2xl space-y-6">
     <div class="flex items-center gap-3 border-b border-white/10 pb-4">
-      <span class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 font-black flex items-center justify-center text-lg">1</span>
+      <span class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 font-black flex items-center justify-center text-lg">⚖️</span>
       <div>
-        <h2 class="text-xl sm:text-2xl font-bold text-white">Calculadora de Longitud de Tubería (m³ a km lineales)</h2>
-        <p class="text-xs text-slate-400">Calcula cuántos kilómetros (km) recorre un volumen de m³ y cuánto pesa en kilogramos (kg).</p>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Convertir Metros Cúbicos (m³) a Kilogramos (kg)</h2>
+        <p class="text-xs text-slate-400">Calcula exactamente cuántos kilos y toneladas pesa un volumen de m³.</p>
       </div>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
       
-      <!-- ENTRADAS -->
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+            Cantidad de Metros Cúbicos (m³)
+          </label>
+          <div class="relative">
+            <input 
+              type="number" 
+              id="kg-input-m3" 
+              value="500" 
+              step="any"
+              class="w-full px-4 py-3.5 rounded-xl bg-slate-900 border border-white/10 text-white font-black text-2xl focus:outline-none focus:border-purple-500"
+            >
+            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">m³</span>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-2 text-xs">
+            <button onclick="setM3Kg(1)" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">1 m³</button>
+            <button onclick="setM3Kg(10)" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">10 m³</button>
+            <button onclick="setM3Kg(50)" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">50 m³</button>
+            <button onclick="setM3Kg(200)" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">200 m³</button>
+            <button onclick="setM3Kg(500)" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">500 m³</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+            Material / Sustancia a Pesar
+          </label>
+          <select 
+            id="kg-select-material" 
+            class="w-full px-4 py-3.5 rounded-xl bg-slate-800 border border-white/10 text-white font-semibold text-sm focus:outline-none focus:border-purple-500"
+          >
+            <!-- Llenado con JS -->
+          </select>
+          <p class="text-[11px] text-slate-400 mt-1" id="kg-densidad-label">Densidad: 1.000 kg/m³ (1 m³ = 1.000 kg)</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+            Convertir Resultado a:
+          </label>
+          <select 
+            id="kg-unidad-destino" 
+            class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-white/10 text-white font-semibold text-sm focus:outline-none focus:border-purple-500"
+          >
+            <option value="kg" selected>Kilogramos (kg)</option>
+            <option value="ton">Toneladas métricas (t / Ton)</option>
+            <option value="lb">Libras (lb)</option>
+            <option value="g">Gramos (g)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- RESULTADO PRINCIPAL DE PESO -->
+      <div class="p-6 rounded-2xl bg-gradient-to-br from-purple-950/80 via-slate-950 to-slate-950 border border-purple-500/50 space-y-4 shadow-2xl">
+        <span class="text-xs font-bold text-purple-400 uppercase tracking-widest block">Peso Total Calculado</span>
+        
+        <div>
+          <div class="text-3xl sm:text-5xl font-black text-white" id="kg-res-kilos">500.000 kg</div>
+          <div class="text-sm sm:text-base font-semibold text-purple-300 mt-1" id="kg-res-toneladas">500,00 Toneladas métricas</div>
+        </div>
+
+        <div class="pt-4 border-t border-white/10 space-y-2 text-xs">
+          <div class="flex justify-between text-slate-300">
+            <span>En Libras (lb):</span>
+            <strong class="text-white font-mono" id="kg-res-libras">1.102.311 lb</strong>
+          </div>
+          <div class="flex justify-between text-slate-300">
+            <span>En Litros (Volumen):</span>
+            <strong class="text-white font-mono" id="kg-res-litros">500.000 L</strong>
+          </div>
+          <div class="flex justify-between text-slate-300">
+            <span>Fórmula Matemática:</span>
+            <strong class="text-purple-300 font-mono" id="kg-res-formula">Masa = 500 m³ × 1.000 kg/m³</strong>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- REFERENCIAS RÁPIDAS -->
+    <div class="pt-4 border-t border-white/10 space-y-3">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Pesos Oficiales por Metro Cúbico (1 m³):</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+        <div class="p-3 rounded-xl bg-slate-900 border border-white/5 space-y-0.5">
+          <span class="text-blue-400 font-bold">💧 1 m³ de Agua</span>
+          <strong class="text-white block text-sm">1.000 kg</strong>
+          <span class="text-[10px] text-slate-400">= 1 Tonelada</span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900 border border-white/5 space-y-0.5">
+          <span class="text-amber-400 font-bold">🏗️ 1 m³ Concreto</span>
+          <strong class="text-white block text-sm">2.400 kg</strong>
+          <span class="text-[10px] text-slate-400">= 2.4 Toneladas</span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900 border border-white/5 space-y-0.5">
+          <span class="text-yellow-400 font-bold">🏖️ 1 m³ de Arena</span>
+          <strong class="text-white block text-sm">1.600 kg</strong>
+          <span class="text-[10px] text-slate-400">= 1.6 Toneladas</span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900 border border-white/5 space-y-0.5">
+          <span class="text-emerald-400 font-bold">⛽ 1 m³ de Diésel</span>
+          <strong class="text-white block text-sm">850 kg</strong>
+          <span class="text-[10px] text-slate-400">= 0.85 Toneladas</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MODO 2: TUBERÍAS Y DUCTOS (m³ -> km) ==================== -->
+  <section id="panel-modo-tuberia" class="hidden glass-card rounded-3xl p-6 sm:p-10 border-indigo-500/40 shadow-2xl space-y-6">
+    <div class="flex items-center gap-3 border-b border-white/10 pb-4">
+      <span class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 font-black flex items-center justify-center text-lg">📏</span>
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Calculadora de Longitud de Tubería (m³ a km lineales)</h2>
+        <p class="text-xs text-slate-400">Calcula cuántos kilómetros (km) recorre un volumen de m³ según el diámetro de la tubería.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+      
       <div class="space-y-4">
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
@@ -64,17 +180,11 @@
             >
             <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">m³</span>
           </div>
-          <div class="flex gap-2 mt-2 text-xs">
-            <button onclick="setVol(50)" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">50 m³</button>
-            <button onclick="setVol(200)" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">200 m³</button>
-            <button onclick="setVol(1000)" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">1.000 m³</button>
-            <button onclick="setVol(5000)" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">5.000 m³</button>
-          </div>
         </div>
 
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-            Diámetro Interior de la Tubería
+            Diámetro Interior del Tubo
           </label>
           <div class="grid grid-cols-3 gap-2">
             <div class="col-span-2">
@@ -89,21 +199,21 @@
             <div>
               <select 
                 id="tub-unidad-diametro" 
-                class="w-full px-3 py-3 rounded-xl bg-slate-800 border border-white/10 text-white font-semibold text-sm focus:outline-none focus:border-indigo-500"
+                class="w-full px-2 py-3 rounded-xl bg-slate-800 border border-white/10 text-white font-semibold text-xs focus:outline-none focus:border-indigo-500"
               >
-                <option value="in" selected>Pulgadas (in)</option>
+                <option value="in" selected>Pulgadas de tubo (in)</option>
                 <option value="cm">Centímetros (cm)</option>
                 <option value="mm">Milímetros (mm)</option>
                 <option value="m">Metros (m)</option>
               </select>
             </div>
           </div>
-          <p class="text-[11px] text-slate-500 mt-1">Ejemplos: 4 in (casa), 12 in (acueducto), 24 in (oleoducto).</p>
+          <p class="text-[11px] text-slate-500 mt-1">Ej: 4 in (casa), 12 in (acueducto), 24 in (oleoducto).</p>
         </div>
 
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-            Tipo de Fluido (para calcular peso en kg)
+            Fluido Transportado
           </label>
           <select 
             id="tub-tipo-fluido" 
@@ -114,198 +224,40 @@
             <option value="850">⛽ Diésel / ACPM (850 kg/m³)</option>
             <option value="740">⛽ Gasolina (740 kg/m³)</option>
             <option value="870">🛢️ Petróleo crudo (870 kg/m³)</option>
-            <option value="540">🔥 Gas GLP líquido (540 kg/m³)</option>
           </select>
         </div>
       </div>
 
-      <!-- RESULTADO -->
-      <div class="p-6 rounded-2xl bg-gradient-to-br from-indigo-950/70 via-slate-950 to-slate-950 border border-indigo-500/40 space-y-4 shadow-xl">
+      <!-- RESULTADO TUBERÍA -->
+      <div class="p-6 rounded-2xl bg-gradient-to-br from-indigo-950/80 via-slate-950 to-slate-950 border border-indigo-500/40 space-y-4 shadow-xl">
         <span class="text-xs font-bold text-indigo-400 uppercase tracking-widest block">Longitud Calculada de Tubería</span>
         
         <div>
-          <div class="text-3xl sm:text-4xl font-black text-white" id="tub-res-km">0.00 km</div>
-          <div class="text-sm font-semibold text-slate-300 mt-0.5" id="tub-res-m">0 metros lineales</div>
+          <div class="text-3xl sm:text-4xl font-black text-white" id="tub-res-km">6,85 km</div>
+          <div class="text-sm font-semibold text-slate-300 mt-0.5" id="tub-res-m">6.852 metros lineales</div>
         </div>
 
         <div class="pt-4 border-t border-white/10 space-y-2 text-xs">
-          <!-- PESO DESTACADO EN KG -->
           <div class="p-3 rounded-xl bg-purple-950/40 border border-purple-500/30 flex justify-between items-center">
             <span class="text-purple-300 font-bold flex items-center gap-1.5">
               <span>⚖️</span> Peso Total (Masa):
             </span>
             <div class="text-right">
-              <strong class="text-white text-sm block" id="tub-res-kg">0 kg</strong>
-              <span class="text-[10px] text-purple-300" id="tub-res-ton">0 Toneladas</span>
+              <strong class="text-white text-sm block" id="tub-res-kg">500.000 kg</strong>
+              <span class="text-[10px] text-purple-300" id="tub-res-ton">500 Toneladas</span>
             </div>
           </div>
-
-          <div class="flex justify-between text-slate-300 pt-1">
+          <div class="flex justify-between text-slate-300">
             <span>Área de Sección del Tubo:</span>
-            <strong class="text-white" id="tub-res-area">0 m²</strong>
+            <strong class="text-white" id="tub-res-area">0,0729 m²</strong>
           </div>
           <div class="flex justify-between text-slate-300">
             <span>Capacidad en Litros:</span>
-            <strong class="text-white" id="tub-res-litros">0 L</strong>
-          </div>
-          <div class="flex justify-between text-slate-300">
-            <span>Capacidad en Galones US:</span>
-            <strong class="text-white" id="tub-res-galones">0 gal</strong>
-          </div>
-        </div>
-
-        <div class="p-3 rounded-xl bg-slate-900 border border-white/5 text-[11px] font-mono text-indigo-300" id="tub-res-formula">
-          L = V / A
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==================== SECCIÓN 2: CALCULADORA DEDICADA DE m³ A KILOGRAMOS (kg) ==================== -->
-  <section id="kilogramos" class="glass-card rounded-3xl p-6 sm:p-10 border-purple-500/40 shadow-2xl space-y-6">
-    <div class="flex items-center gap-3 border-b border-white/10 pb-4">
-      <span class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 font-black flex items-center justify-center text-lg">2</span>
-      <div>
-        <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-          <span>⚖️ Convertir Metros Cúbicos (m³) a Kilogramos (kg) y Toneladas</span>
-          <span class="text-[10px] bg-purple-500/20 text-purple-300 border border-purple-500/30 px-2 py-0.5 rounded-full font-bold">Por Material</span>
-        </h2>
-        <p class="text-xs text-slate-400">Calcula exactamente cuántos kilos pesa un volumen de m³ de agua, concreto, arena, tierra, diésel u otros materiales.</p>
-      </div>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-      
-      <div class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-            Volumen en Metros Cúbicos (m³)
-          </label>
-          <input 
-            type="number" 
-            id="kg-input-m3" 
-            value="1" 
-            step="any"
-            class="w-full px-4 py-3.5 rounded-xl bg-slate-900 border border-white/10 text-white font-black text-xl focus:outline-none focus:border-purple-500"
-          >
-          <div class="flex flex-wrap gap-2 mt-2 text-xs">
-            <button onclick="setM3Kg(1)" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">1 m³</button>
-            <button onclick="setM3Kg(5)" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">5 m³</button>
-            <button onclick="setM3Kg(10)" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">10 m³</button>
-            <button onclick="setM3Kg(50)" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">50 m³</button>
-            <button onclick="setM3Kg(100)" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">100 m³</button>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-            Material o Sustancia
-          </label>
-          <select 
-            id="kg-select-material" 
-            class="w-full px-4 py-3.5 rounded-xl bg-slate-800 border border-white/10 text-white font-semibold text-sm focus:outline-none focus:border-purple-500"
-          >
-            <!-- Inyectado por JS con MATERIALES_DENSIDAD -->
-          </select>
-          <p class="text-[11px] text-slate-400 mt-1" id="kg-densidad-label">Densidad: 1.000 kg/m³</p>
-        </div>
-
-        <div id="kg-custom-density-box" class="hidden space-y-1.5">
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">
-            Densidad Personalizada (kg/m³)
-          </label>
-          <input 
-            type="number" 
-            id="kg-custom-density" 
-            value="1000" 
-            class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-purple-500/40 text-white font-bold"
-          >
-        </div>
-      </div>
-
-      <!-- TARJETA DE RESULTADO DE PESO EN KG -->
-      <div class="p-6 rounded-2xl bg-gradient-to-br from-purple-950/70 via-slate-950 to-slate-950 border border-purple-500/40 space-y-4 shadow-xl">
-        <span class="text-xs font-bold text-purple-400 uppercase tracking-widest block">Peso Total Resultante</span>
-        
-        <div>
-          <div class="text-3xl sm:text-4xl font-black text-white" id="kg-res-kilos">1.000 kg</div>
-          <div class="text-sm font-semibold text-purple-300 mt-0.5" id="kg-res-toneladas">1,00 Toneladas métricas</div>
-        </div>
-
-        <div class="pt-4 border-t border-white/10 space-y-2 text-xs">
-          <div class="flex justify-between text-slate-300">
-            <span>Equivalente en Libras (lb):</span>
-            <strong class="text-white" id="kg-res-libras">2.204,62 lb</strong>
-          </div>
-          <div class="flex justify-between text-slate-300">
-            <span>Equivalente en Gramos (g):</span>
-            <strong class="text-white" id="kg-res-gramos">1.000.000 g</strong>
-          </div>
-          <div class="flex justify-between text-slate-300">
-            <span>Fórmula Aplicada:</span>
-            <strong class="text-purple-300 font-mono" id="kg-res-formula">Masa = 1 m³ × 1.000 kg/m³</strong>
+            <strong class="text-white" id="tub-res-litros">500.000 L</strong>
           </div>
         </div>
       </div>
 
-    </div>
-
-    <!-- TABLA DE DENSIDADES POPULARES -->
-    <div class="pt-4 border-t border-white/10 space-y-3">
-      <h3 class="text-sm font-bold text-white">Tabla de Referencia: ¿Cuánto pesa 1 m³ según el material?</h3>
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-        <div class="p-3 rounded-xl bg-slate-900 border border-white/5 space-y-1">
-          <span class="text-blue-400 font-bold block">💧 1 m³ de Agua</span>
-          <strong class="text-white text-sm">1.000 kg</strong>
-          <span class="text-[10px] text-slate-400 block">= 1 Tonelada</span>
-        </div>
-        <div class="p-3 rounded-xl bg-slate-900 border border-white/5 space-y-1">
-          <span class="text-amber-400 font-bold block">🏗️ 1 m³ de Concreto</span>
-          <strong class="text-white text-sm">2.400 kg</strong>
-          <span class="text-[10px] text-slate-400 block">= 2.4 Toneladas</span>
-        </div>
-        <div class="p-3 rounded-xl bg-slate-900 border border-white/5 space-y-1">
-          <span class="text-yellow-400 font-bold block">🏖️ 1 m³ de Arena</span>
-          <strong class="text-white text-sm">1.600 kg</strong>
-          <span class="text-[10px] text-slate-400 block">= 1.6 Toneladas</span>
-        </div>
-        <div class="p-3 rounded-xl bg-slate-900 border border-white/5 space-y-1">
-          <span class="text-emerald-400 font-bold block">⛽ 1 m³ de Diésel</span>
-          <strong class="text-white text-sm">850 kg</strong>
-          <span class="text-[10px] text-slate-400 block">= 0.85 Toneladas</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== SECCIÓN 3: CONVERSIÓN VOLUMÉTRICA PURA (m³ a km³) ==================== -->
-  <section id="volumen" class="glass-card rounded-3xl p-6 sm:p-10 border-white/10 shadow-2xl space-y-6">
-    <div class="flex items-center gap-3 border-b border-white/10 pb-4">
-      <span class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 font-black flex items-center justify-center text-lg">3</span>
-      <div>
-        <h2 class="text-xl sm:text-2xl font-bold text-white">Conversión Volumétrica Directa (m³ a km³ cúbicos)</h2>
-        <p class="text-xs text-slate-400">Conversión pura entre unidades de volumen tridimensional del Sistema Internacional.</p>
-      </div>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
-      <div class="p-6 rounded-2xl bg-slate-900 border border-white/10 space-y-3">
-        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Ingresar Metros Cúbicos (m³)</label>
-        <input 
-          type="number" 
-          id="vol-input-m3" 
-          value="1000000" 
-          class="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-white/10 text-white font-bold text-xl focus:outline-none focus:border-blue-500"
-        >
-        <p class="text-xs text-slate-400">1 km³ equivale exactamente a 1.000 millones de m³ (10⁹ m³).</p>
-      </div>
-
-      <div class="p-6 rounded-2xl bg-slate-900 border border-blue-500/20 space-y-3">
-        <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Resultado en Kilómetros Cúbicos (km³)</span>
-        <div class="text-2xl sm:text-3xl font-black text-white truncate" id="vol-res-km3">0.001 km³</div>
-        <div class="text-xs text-slate-400" id="vol-res-cientifico">1e-3 km³</div>
-      </div>
     </div>
   </section>
 
@@ -314,7 +266,69 @@
 <%- include('partials/footer') %>
 
 <script>
-  // 1. Tubería
+  let modoActual = 'kg';
+
+  function cambiarModo(modo) {
+    modoActual = modo;
+    const btnKg = document.getElementById('btn-modo-kg');
+    const btnTub = document.getElementById('btn-modo-tuberia');
+    const panelKg = document.getElementById('panel-modo-kg');
+    const panelTub = document.getElementById('panel-modo-tuberia');
+
+    if (modo === 'kg') {
+      btnKg.className = "py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg shadow-purple-500/30 transition-all";
+      btnTub.className = "py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 text-slate-400 hover:text-white transition-all";
+      panelKg.classList.remove('hidden');
+      panelTub.classList.add('hidden');
+      calcularKg();
+    } else {
+      btnTub.className = "py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/30 transition-all";
+      btnKg.className = "py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 text-slate-400 hover:text-white transition-all";
+      panelTub.classList.remove('hidden');
+      panelKg.classList.add('hidden');
+      calcularTuberia();
+    }
+  }
+
+  // 1. Calcular Kg
+  function inicializarSelectMateriales() {
+    const sel = document.getElementById('kg-select-material');
+    sel.innerHTML = '';
+    
+    for (const [key, item] of Object.entries(ConvertEngine.MATERIALES_DENSIDAD)) {
+      const opt = new Option(`${item.icono} ${item.nombre} (1 m³ = ${item.densidad.toLocaleString('es-CO')} kg)`, key);
+      sel.add(opt);
+    }
+  }
+
+  function calcularKg() {
+    const m3 = parseFloat(document.getElementById('kg-input-m3').value) || 0;
+    const matKey = document.getElementById('kg-select-material').value;
+    const unidadDestino = document.getElementById('kg-unidad-destino').value;
+    const mat = ConvertEngine.MATERIALES_DENSIDAD[matKey];
+    
+    const den = mat ? mat.densidad : 1000;
+    const res = ConvertEngine.calcularM3aKg(m3, den);
+
+    let displayVal = `${ConvertEngine.formatearNumero(res.kg)} kg`;
+    if (unidadDestino === 'ton') displayVal = `${ConvertEngine.formatearNumero(res.toneladas)} Toneladas (t)`;
+    else if (unidadDestino === 'lb') displayVal = `${ConvertEngine.formatearNumero(res.libras)} lb`;
+    else if (unidadDestino === 'g') displayVal = `${ConvertEngine.formatearNumero(res.kg * 1000)} g`;
+
+    document.getElementById('kg-res-kilos').textContent = displayVal;
+    document.getElementById('kg-res-toneladas').textContent = `${ConvertEngine.formatearNumero(res.toneladas)} Toneladas métricas (${ConvertEngine.formatearNumero(res.kg)} kg)`;
+    document.getElementById('kg-res-libras').textContent = `${ConvertEngine.formatearNumero(res.libras)} lb`;
+    document.getElementById('kg-res-litros').textContent = `${ConvertEngine.formatearNumero(m3 * 1000)} L`;
+    document.getElementById('kg-res-formula').textContent = `Masa = ${ConvertEngine.formatearNumero(m3)} m³ × ${den.toLocaleString('es-CO')} kg/m³`;
+    document.getElementById('kg-densidad-label').textContent = `Densidad: ${den.toLocaleString('es-CO')} kg/m³ • ${mat ? mat.desc : ''}`;
+  }
+
+  function setM3Kg(v) {
+    document.getElementById('kg-input-m3').value = v;
+    calcularKg();
+  }
+
+  // 2. Calcular Tubería
   function calcularTuberia() {
     const vol = document.getElementById('tub-volumen').value;
     const diam = document.getElementById('tub-diametro').value;
@@ -328,74 +342,25 @@
     }
 
     document.getElementById('tub-res-km').textContent = `${ConvertEngine.formatearNumero(res.longitudKm)} km`;
-    document.getElementById('tub-res-m').textContent = `${ConvertEngine.formatearNumero(res.longitudMetros)} metros de tubería`;
+    document.getElementById('tub-res-m').textContent = `${ConvertEngine.formatearNumero(res.longitudMetros)} metros lineales`;
     document.getElementById('tub-res-kg').textContent = `${ConvertEngine.formatearNumero(res.pesoKg)} kg`;
     document.getElementById('tub-res-ton').textContent = `${ConvertEngine.formatearNumero(res.pesoToneladas)} Toneladas`;
     document.getElementById('tub-res-area').textContent = `${ConvertEngine.formatearNumero(res.areaM2)} m²`;
     document.getElementById('tub-res-litros').textContent = `${ConvertEngine.formatearNumero(res.volumenM3 * 1000)} L`;
-    document.getElementById('tub-res-galones').textContent = `${ConvertEngine.formatearNumero(res.volumenM3 * 264.172)} gal`;
-    document.getElementById('tub-res-formula').textContent = res.formula;
-  }
-
-  function setVol(v) {
-    document.getElementById('tub-volumen').value = v;
-    calcularTuberia();
-  }
-
-  // 2. Metros Cúbicos a Kilogramos (kg)
-  function inicializarSelectMateriales() {
-    const sel = document.getElementById('kg-select-material');
-    sel.innerHTML = '';
-    
-    for (const [key, item] of Object.entries(ConvertEngine.MATERIALES_DENSIDAD)) {
-      const opt = new Option(`${item.icono} ${item.nombre} (${item.densidad} kg/m³)`, key);
-      sel.add(opt);
-    }
-  }
-
-  function calcularKg() {
-    const m3 = parseFloat(document.getElementById('kg-input-m3').value) || 0;
-    const matKey = document.getElementById('kg-select-material').value;
-    const mat = ConvertEngine.MATERIALES_DENSIDAD[matKey];
-    
-    let den = mat ? mat.densidad : 1000;
-    const res = ConvertEngine.calcularM3aKg(m3, den);
-
-    document.getElementById('kg-res-kilos').textContent = `${ConvertEngine.formatearNumero(res.kg)} kg`;
-    document.getElementById('kg-res-toneladas').textContent = `${ConvertEngine.formatearNumero(res.toneladas)} Toneladas métricas`;
-    document.getElementById('kg-res-libras').textContent = `${ConvertEngine.formatearNumero(res.libras)} lb`;
-    document.getElementById('kg-res-gramos').textContent = `${ConvertEngine.formatearNumero(res.kg * 1000)} g`;
-    document.getElementById('kg-res-formula').textContent = res.formula;
-    document.getElementById('kg-densidad-label').textContent = `Densidad: ${den.toLocaleString('es-CO')} kg/m³ (${mat ? mat.desc : ''})`;
-  }
-
-  function setM3Kg(v) {
-    document.getElementById('kg-input-m3').value = v;
-    calcularKg();
-  }
-
-  // 3. Volumen puro
-  function calcularVolumenPuro() {
-    const m3 = parseFloat(document.getElementById('vol-input-m3').value) || 0;
-    const km3 = m3 / 1e9;
-    document.getElementById('vol-res-km3').textContent = `${ConvertEngine.formatearNumero(km3)} km³`;
-    document.getElementById('vol-res-cientifico').textContent = `${km3.toExponential(4)} km³`;
   }
 
   // Event Listeners
+  document.getElementById('kg-input-m3').addEventListener('input', calcularKg);
+  document.getElementById('kg-select-material').addEventListener('change', calcularKg);
+  document.getElementById('kg-unidad-destino').addEventListener('change', calcularKg);
+
   document.getElementById('tub-volumen').addEventListener('input', calcularTuberia);
   document.getElementById('tub-diametro').addEventListener('input', calcularTuberia);
   document.getElementById('tub-unidad-diametro').addEventListener('change', calcularTuberia);
   document.getElementById('tub-tipo-fluido').addEventListener('change', calcularTuberia);
 
-  document.getElementById('kg-input-m3').addEventListener('input', calcularKg);
-  document.getElementById('kg-select-material').addEventListener('change', calcularKg);
-
-  document.getElementById('vol-input-m3').addEventListener('input', calcularVolumenPuro);
-
   // Init
   inicializarSelectMateriales();
-  calcularTuberia();
   calcularKg();
-  calcularVolumenPuro();
+  calcularTuberia();
 </script>
