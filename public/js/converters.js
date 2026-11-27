@@ -206,7 +206,7 @@ function formatearNumero(num) {
  * MÓDULO ESPECIAL: METROS CÚBICOS A KILÓMETROS (Tuberías y Ductos)
  * Longitud en km = Volumen en m³ / (Área de sección en m² * 1000)
  */
-function calcularM3aKmTuberia(m3, diametroValor, diametroUnidad) {
+function calcularM3aKmTuberia(m3, diametroValor, diametroUnidad, densidadKgM3 = 1000) {
   const vol = parseFloat(m3);
   const diam = parseFloat(diametroValor);
   if (isNaN(vol) || isNaN(diam) || vol <= 0 || diam <= 0) {
@@ -225,6 +225,10 @@ function calcularM3aKmTuberia(m3, diametroValor, diametroUnidad) {
   const longitudMetros = vol / areaSeccionM2;
   const longitudKm = longitudMetros / 1000;
 
+  // Masa y peso en Kilogramos y Toneladas
+  const pesoKg = vol * densidadKgM3;
+  const pesoToneladas = pesoKg / 1000;
+
   return {
     volumenM3: vol,
     diametroOriginal: diam,
@@ -233,7 +237,48 @@ function calcularM3aKmTuberia(m3, diametroValor, diametroUnidad) {
     areaM2: areaSeccionM2,
     longitudMetros: longitudMetros,
     longitudKm: longitudKm,
+    pesoKg: pesoKg,
+    pesoToneladas: pesoToneladas,
     formula: `L(km) = ${vol} m³ / [π · (${diametrosMetros.toFixed(4)}m / 2)² · 1000] = ${longitudKm.toFixed(4)} km`
+  };
+}
+
+/**
+ * TABLA OFICIAL DE DENSIDADES PARA METROS CÚBICOS A KILOGRAMOS (m³ a kg)
+ * Masa (kg) = Volumen (m³) × Densidad (kg/m³)
+ */
+const MATERIALES_DENSIDAD = {
+  agua: { nombre: "Agua dulce estándar", densidad: 1000, icono: "💧", desc: "1 m³ = 1.000 kg (1 Tonelada)" },
+  agua_mar: { nombre: "Agua salada / de mar", densidad: 1025, icono: "🌊", desc: "1 m³ = 1.025 kg" },
+  concreto: { nombre: "Concreto / Hormigón armado", densidad: 2400, icono: "🏗️", desc: "1 m³ = 2.400 kg (2.4 Ton)" },
+  arena_seca: { nombre: "Arena de construcción (seca)", densidad: 1600, icono: "🏖️", desc: "1 m³ = 1.600 kg (1.6 Ton)" },
+  arena_humeda: { nombre: "Arena mojada / compactada", densidad: 1900, icono: "🏖️", desc: "1 m³ = 1.900 kg (1.9 Ton)" },
+  grava: { nombre: "Grava / Piedra triturada", densidad: 1520, icono: "🪨", desc: "1 m³ = 1.520 kg (1.52 Ton)" },
+  tierra: { nombre: "Tierra común / Suelo vegetal", densidad: 1300, icono: "🌱", desc: "1 m³ = 1.300 kg (1.3 Ton)" },
+  cemento: { nombre: "Cemento en polvo (a granel)", densidad: 1440, icono: "🧱", desc: "1 m³ = 1.440 kg" },
+  diesel: { nombre: "Combustible Diésel / ACPM", densidad: 850, icono: "⛽", desc: "1 m³ = 850 kg" },
+  gasolina: { nombre: "Gasolina corriente", densidad: 740, icono: "⛽", desc: "1 m³ = 740 kg" },
+  petroleo: { nombre: "Petróleo crudo promedio", densidad: 870, icono: "🛢️", desc: "1 m³ = 870 kg" },
+  glp: { nombre: "Gas GLP líquido (Propano/Butano)", densidad: 540, icono: "🔥", desc: "1 m³ = 540 kg" },
+  acero: { nombre: "Acero estructural / Hierro", densidad: 7850, icono: "🔩", desc: "1 m³ = 7.850 kg (7.85 Ton)" },
+  madera: { nombre: "Madera de pino", densidad: 500, icono: "🪵", desc: "1 m³ = 500 kg" },
+  asfalto: { nombre: "Asfalto pavimentación", densidad: 2300, icono: "🛣️", desc: "1 m³ = 2.300 kg (2.3 Ton)" }
+};
+
+function calcularM3aKg(m3, densidad = 1000) {
+  const vol = parseFloat(m3) || 0;
+  const den = parseFloat(densidad) || 1000;
+  const kg = vol * den;
+  const toneladas = kg / 1000;
+  const libras = kg * 2.20462262;
+
+  return {
+    volumenM3: vol,
+    densidadKgM3: den,
+    kg: kg,
+    toneladas: toneladas,
+    libras: libras,
+    formula: `${vol} m³ × ${den} kg/m³ = ${kg.toLocaleString('es-CO')} kg (${toneladas.toLocaleString('es-CO')} Toneladas)`
   };
 }
 
@@ -316,6 +361,25 @@ function parsearQueryNatural(query) {
     };
   }
 
+  // Caso especial m³ a kg / toneladas (Masa de volumen por densidad)
+  if (deAlias === 'm3' && (aAlias === 'kg' || aAlias === 'kilo' || aAlias === 'kilos' || aAlias === 't' || aAlias === 'tonelada' || aAlias === 'toneladas')) {
+    const resKg = calcularM3aKg(valor, 1000);
+    return {
+      valido: true,
+      valorOriginal: valor,
+      unidadDe: "Metros cúbicos (m³)",
+      simboloDe: "m³",
+      resultado: resKg.kg,
+      resultadoFormateado: formatearNumero(resKg.kg),
+      unidadA: "Kilogramos (kg en agua dulce estándar)",
+      simboloA: "kg",
+      categoria: "Volumen a Masa (Densidad)",
+      categoriaKey: "peso",
+      keyDe: "m3",
+      keyA: "kg"
+    };
+  }
+
   const catKey = buscarCategoriaDeUnidad(deAlias);
   const catKeyDestino = buscarCategoriaDeUnidad(aAlias);
 
@@ -346,17 +410,21 @@ function parsearQueryNatural(query) {
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     CATEGORIAS,
+    MATERIALES_DENSIDAD,
     convertir,
     formatearNumero,
     calcularM3aKmTuberia,
+    calcularM3aKg,
     parsearQueryNatural
   };
 } else {
   window.ConvertEngine = {
     CATEGORIAS,
+    MATERIALES_DENSIDAD,
     convertir,
     formatearNumero,
     calcularM3aKmTuberia,
+    calcularM3aKg,
     parsearQueryNatural
   };
 }

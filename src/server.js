@@ -41,8 +41,16 @@ app.get('/', (req, res) => {
 // 2. Landing Específica: Metros Cúbicos a Kilómetros (Volumen e Ingeniería de Tuberías)
 app.get('/metros-cubicos-a-kilometros', (req, res) => {
   res.render('m3-km', {
-    title: 'Convertir Metros Cúbicos (m³) a Kilómetros (km) — Calculadora y Fórmulas',
-    description: 'Aprende cómo convertir metros cúbicos (m³) a kilómetros cúbicos (km³) y calcula la longitud en km que llena un volumen en tuberías y ductos con nuestra calculadora interactiva.'
+    title: 'Convertir Metros Cúbicos (m³) a Kilómetros (km) y Kilogramos (kg) — Calculadora',
+    description: 'Calcula cuántos kilómetros (km) de tubería llena un volumen de m³, calcula el peso en kilogramos (kg) y convierte m³ a km³ cúbicos.'
+  });
+});
+
+// 2.1 Landing Específica: Metros Cúbicos a Kilogramos (Masa por Densidad)
+app.get(['/metros-cubicos-a-kilogramos', '/m3-a-kg'], (req, res) => {
+  res.render('m3-kg', {
+    title: 'Convertir Metros Cúbicos (m³) a Kilogramos (kg) y Toneladas — Calculadora',
+    description: 'Calcula cuántos kilogramos (kg) y toneladas pesa un metro cúbico (m³) de agua, concreto, arena, tierra, diésel, gasolina y otros materiales.'
   });
 });
 
