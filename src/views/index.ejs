@@ -1,129 +1,67 @@
 <%- include('partials/header') %>
 
-<!-- HERO & BUSCADOR INTELIGENTE EN VIVO -->
-<section class="py-12 sm:py-16 text-center relative overflow-hidden">
+<!-- HERO PRINCIPAL -->
+<section class="py-10 sm:py-14 text-center relative overflow-hidden">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
     
-    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-semibold mb-5">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-semibold mb-4">
       <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
-      <span>⚡ Conversión Instantánea en Tiempo Real</span>
+      <span>⚡ Calculadora Universal de Medidas en Tiempo Real</span>
     </div>
 
     <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
-      Conversor Universal de <br class="hidden sm:inline">
+      Conversor de Unidades <br class="hidden sm:inline">
       <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400">
-        Unidades, Medidas y Fórmulas
+        y Medidas Físicas
       </span>
     </h1>
 
-    <p class="mt-4 text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-      Convierte al instante cualquier magnitud física: volumen, metros cúbicos a km en tuberías, peso, longitud, temperatura y más.
+    <p class="mt-3 text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+      Selecciona la magnitud, ingresa la cantidad y obtén el resultado exacto al instante con fórmulas matemáticas oficiales.
     </p>
 
-    <!-- BARRA DE BÚSQUEDA INTELIGENTE NATURAL -->
-    <div class="mt-8 max-w-3xl mx-auto">
-      <div class="relative glass-card rounded-2xl p-2 sm:p-2.5 border-blue-500/30 shadow-2xl focus-within:border-blue-400 transition-all">
-        <div class="flex items-center gap-2">
-          <div class="pl-3 text-slate-400">
-            <i data-lucide="search" class="w-5 h-5 text-blue-400"></i>
-          </div>
-          <input 
-            type="text" 
-            id="nlp-input" 
-            placeholder="Escribe lo que quieras convertir (ej: '500 m3 a litros', '100 km a millas', '80 kg a lb')..." 
-            class="w-full bg-transparent px-3 py-3 text-white text-sm sm:text-base placeholder-slate-500 focus:outline-none"
-            autocomplete="off"
-          >
-          <button 
-            onclick="ejecutarNLP()" 
-            class="px-5 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm shrink-0 transition-all shadow-lg shadow-blue-500/25 flex items-center gap-1.5"
-          >
-            <span>Convertir</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Chips de Búsqueda Rápida -->
-      <div class="flex flex-wrap items-center justify-center gap-2 mt-3 text-xs text-slate-400">
-        <span class="font-semibold text-slate-500">Ejemplos:</span>
-        <button onclick="buscarEjemplo('5 m3 a kg')" class="px-2.5 py-1 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30 hover:bg-purple-500/30 font-bold transition-colors">⚖️ 5 m³ a kg</button>
-        <button onclick="buscarEjemplo('100 m3 a litros')" class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-white/5 hover:border-blue-500/40 hover:text-white transition-colors">100 m³ a litros</button>
-        <button onclick="buscarEjemplo('50 metros cubicos a km')" class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-white/5 hover:border-blue-500/40 hover:text-white transition-colors">50 m³ a km</button>
-        <button onclick="buscarEjemplo('100 km a millas')" class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-white/5 hover:border-blue-500/40 hover:text-white transition-colors">100 km a millas</button>
-        <button onclick="buscarEjemplo('75 kg a libras')" class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-white/5 hover:border-blue-500/40 hover:text-white transition-colors">75 kg a libras</button>
-      </div>
-
-      <!-- Tarjeta Flotante de Resultado NLP -->
-      <div id="nlp-result-box" class="hidden mt-4 p-5 rounded-2xl bg-gradient-to-r from-blue-950/80 via-slate-900 to-indigo-950/80 border border-blue-500/40 text-left shadow-2xl animate-fade-in">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-blue-400" id="nlp-categoria">Categoría</span>
-          <span class="text-xs text-slate-400" id="nlp-simbolo">Resultado Oficial</span>
-        </div>
-        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-          <div class="text-2xl sm:text-3xl font-black text-white" id="nlp-texto-resultado">
-            0 = 0
-          </div>
-          <button onclick="copiarResultadoNLP()" class="self-start sm:self-auto text-xs px-3 py-1.5 rounded-lg bg-blue-500/20 text-blue-300 border border-blue-500/30 hover:bg-blue-500/30 flex items-center gap-1.5">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            <span id="btn-copy-label">Copiar</span>
-          </button>
-        </div>
-        <div class="mt-2 text-xs text-slate-300" id="nlp-detalle-formula"></div>
-      </div>
+    <!-- ACCESOS DIRECTOS DESTACADOS -->
+    <div class="flex flex-wrap items-center justify-center gap-2.5 mt-6 text-xs font-bold">
+      <a href="/metros-cubicos-a-kilometros" class="px-3.5 py-2 rounded-xl bg-indigo-600/30 text-indigo-300 border border-indigo-500/40 hover:bg-indigo-600 hover:text-white transition-all flex items-center gap-1.5 shadow">
+        <span>📏 Metros Cúbicos a Km (Tuberías)</span>
+      </a>
+      <a href="/metros-cubicos-a-kilogramos" class="px-3.5 py-2 rounded-xl bg-purple-600/30 text-purple-300 border border-purple-500/40 hover:bg-purple-600 hover:text-white transition-all flex items-center gap-1.5 shadow">
+        <span>⚖️ Metros Cúbicos a Kg (Peso por Material)</span>
+      </a>
+      <a href="/metros-cubicos-a-litros" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 border border-white/10 hover:border-blue-500/40 hover:text-white transition-all">
+        <span>💧 m³ a Litros</span>
+      </a>
+      <a href="/kilos-a-libras" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 border border-white/10 hover:border-purple-500/40 hover:text-white transition-all">
+        <span>⚖️ Kilos a Libras</span>
+      </a>
+      <a href="/kilometros-a-millas" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 border border-white/10 hover:border-indigo-500/40 hover:text-white transition-all">
+        <span>🚗 Km a Millas</span>
+      </a>
     </div>
 
   </div>
 </section>
 
 <!-- MAIN CONTAINER -->
-<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-16">
-
-  <!-- ==================== BANNER DESTACADO: M³ A KM (INGENIERÍA & TUBERÍAS) ==================== -->
-  <section class="glass-card rounded-3xl p-6 sm:p-8 border-indigo-500/30 relative overflow-hidden shadow-2xl">
-    <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
-    
-    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-      <div class="max-w-2xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold mb-3 border border-indigo-500/30">
-          <span>🎯 Caso Especial de Ingeniería</span>
-          <span>•</span>
-          <span>Volumen vs Distancia</span>
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
-          ¿Cómo convertir Metros Cúbicos (m³) a Kilómetros (km)?
-        </h2>
-        <p class="mt-2 text-slate-300 text-sm leading-relaxed">
-          Técnicamente, el <strong>m³</strong> es volumen y el <strong>km</strong> es longitud. Hay dos formas de relacionarlos: como volumen absoluto (<strong class="text-indigo-400">1 km³ = 1.000.000.000 m³</strong>) o calculando <strong class="text-indigo-400">cuántos kilómetros de tubería o canal</strong> llena un volumen determinado de líquido o gas.
-        </p>
-      </div>
-
-      <div class="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto shrink-0">
-        <a href="/metros-cubicos-a-kilometros" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:scale-105 text-white font-bold text-xs sm:text-sm text-center shadow-lg shadow-indigo-500/25 transition-transform flex items-center justify-center gap-2">
-          <span>Abrir Calculadora de Tuberías y m³ a Km</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </a>
-      </div>
-    </div>
-  </section>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-12">
 
   <!-- ==================== CALCULADORA MULTI-CATEGORÍA EN VIVO ==================== -->
-  <section id="categorias" class="glass-card rounded-3xl p-6 sm:p-10 border-white/10 shadow-2xl space-y-8">
+  <section id="categorias" class="glass-card rounded-3xl p-6 sm:p-10 border-blue-500/30 shadow-2xl space-y-8">
     
     <!-- Encabezado de la Sección -->
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-6">
       <div>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+        <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-3">
           <span class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-xl">📐</span>
-          <span>Conversor Multidireccional por Categorías</span>
+          <span>Calculadora de Conversión por Categorías</span>
         </h2>
-        <p class="text-xs sm:text-sm text-slate-400 mt-1">Selecciona una categoría para convertir cualquier magnitud al instante.</p>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">Elige una categoría física y realiza tu conversión al centavo.</p>
       </div>
     </div>
 
     <!-- Pestañas de Categorías (10 Categorías) -->
     <div class="grid grid-cols-2 sm:grid-cols-5 gap-2" id="tabs-categorias-container">
-      <!-- Se inyectan dinámicamente con JS o EJS -->
+      <!-- Se inyectan dinámicamente con JS -->
     </div>
 
     <!-- Bloque Interactivo de Conversión (De -> A) -->
@@ -144,6 +82,14 @@
               step="any"
               class="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-white/10 text-white font-black text-xl sm:text-2xl focus:outline-none focus:border-blue-500 transition-colors"
             >
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button onclick="setValor(1)" class="text-[11px] px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">1</button>
+              <button onclick="setValor(10)" class="text-[11px] px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">10</button>
+              <button onclick="setValor(50)" class="text-[11px] px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">50</button>
+              <button onclick="setValor(100)" class="text-[11px] px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">100</button>
+              <button onclick="setValor(500)" class="text-[11px] px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">500</button>
+              <button onclick="setValor(1000)" class="text-[11px] px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700">1.000</button>
+            </div>
             <select 
               id="calc-select-de" 
               class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-white/10 text-white font-semibold text-sm focus:outline-none focus:border-blue-500"
@@ -173,10 +119,12 @@
               class="w-full px-4 py-3.5 rounded-xl bg-slate-950/80 border border-blue-500/30 text-blue-400 font-black text-xl sm:text-2xl truncate flex items-center justify-between"
             >
               <span id="calc-res-num">0</span>
-              <button onclick="copiarResultado()" class="text-xs text-slate-400 hover:text-white p-1" title="Copiar resultado">
-                <i data-lucide="copy" class="w-4 h-4"></i>
+              <button onclick="copiarResultado()" class="text-xs px-2.5 py-1 rounded-lg bg-blue-500/20 text-blue-300 border border-blue-500/30 hover:bg-blue-500/30 flex items-center gap-1" title="Copiar resultado">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span id="label-copiado">Copiar</span>
               </button>
             </div>
+            <div class="pt-1 h-6"></div> <!-- Espaciador alineado con botones rápidos -->
             <select 
               id="calc-select-a" 
               class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-white/10 text-white font-semibold text-sm focus:outline-none focus:border-blue-500"
@@ -212,6 +160,38 @@
 
   </section>
 
+  <!-- ==================== BANNER DESTACADO: M³ A KM & KG ==================== -->
+  <section class="glass-card rounded-3xl p-6 sm:p-8 border-indigo-500/30 relative overflow-hidden shadow-2xl">
+    <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    
+    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold mb-3 border border-indigo-500/30">
+          <span>🎯 Casos Especiales</span>
+          <span>•</span>
+          <span>Volumen vs Distancia y Masa</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+          Metros Cúbicos (m³) a Kilómetros (km) y Kilogramos (kg)
+        </h2>
+        <p class="mt-2 text-slate-300 text-sm leading-relaxed">
+          ¿Necesitas calcular cuántos kilómetros de tubería llena un volumen de líquido, o cuántos kilos y toneladas pesa un metro cúbico de agua, concreto, arena o combustible?
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto shrink-0">
+        <a href="/metros-cubicos-a-kilometros" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:scale-105 text-white font-bold text-xs text-center shadow-lg shadow-indigo-500/25 transition-transform flex items-center justify-center gap-2">
+          <span>📏 m³ a Km en Tuberías</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <a href="/metros-cubicos-a-kilogramos" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:scale-105 text-white font-bold text-xs text-center shadow-lg shadow-purple-500/25 transition-transform flex items-center justify-center gap-2">
+          <span>⚖️ m³ a Kilogramos (kg)</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== BANNER COMUNIDAD TELEGRAM ==================== -->
   <section class="p-6 rounded-3xl bg-gradient-to-r from-sky-950/70 via-slate-900 to-indigo-950/70 border border-sky-500/30 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-2xl">
     <div class="flex items-center gap-4 text-left">
@@ -224,7 +204,7 @@
           <span class="text-[10px] bg-sky-500/20 text-sky-400 border border-sky-500/30 px-2 py-0.5 rounded-full font-bold">Oficial</span>
         </div>
         <p class="text-xs sm:text-sm text-slate-300 mt-1">
-          Únete a la comunidad de AppzPlay: recibe cotizaciones en vivo del Dólar TRM, alertas de herramientas de cálculo y utilidades directas en tu teléfono.
+          Únete a la comunidad de AppzPlay: cotizaciones en vivo del Dólar TRM, calculadoras y utilidades gratuitas en tu celular.
         </p>
       </div>
     </div>
@@ -232,50 +212,6 @@
       <span>Unirme a Telegram</span>
       <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
     </a>
-  </section>
-
-  <!-- ==================== TABLAS DE REFERENCIA Y PREGUNTAS FRECUENTES ==================== -->
-  <section class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs sm:text-sm">
-    
-    <div class="p-6 rounded-2xl bg-slate-900/60 border border-white/5 space-y-3">
-      <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold text-lg mb-2">
-        💧
-      </div>
-      <h3 class="font-bold text-white text-base">Volumen y Capacidad</h3>
-      <p class="text-slate-400 leading-relaxed">
-        El <strong>metro cúbico (m³)</strong> es la unidad estándar de volumen del SI. Equivale a exactamente <strong>1.000 litros</strong> o aproximadamente <strong>264.17 galones americanos</strong>.
-      </p>
-      <a href="/metros-cubicos-a-litros" class="inline-flex items-center gap-1 text-blue-400 hover:underline font-semibold pt-2">
-        <span>Ver tabla m³ a Litros</span> &rarr;
-      </a>
-    </div>
-
-    <div class="p-6 rounded-2xl bg-slate-900/60 border border-white/5 space-y-3">
-      <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-lg mb-2">
-        🚗
-      </div>
-      <h3 class="font-bold text-white text-base">Distancias Terrestres</h3>
-      <p class="text-slate-400 leading-relaxed">
-        <strong>1 kilómetro (km)</strong> equivale a <strong>0.621371 millas (mi)</strong>. Por convención inversa, <strong>1 milla</strong> es igual a <strong>1.60934 kilómetros</strong> o 1.609,34 metros.
-      </p>
-      <a href="/kilometros-a-millas" class="inline-flex items-center gap-1 text-indigo-400 hover:underline font-semibold pt-2">
-        <span>Ver tabla km a Millas</span> &rarr;
-      </a>
-    </div>
-
-    <div class="p-6 rounded-2xl bg-slate-900/60 border border-white/5 space-y-3">
-      <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center font-bold text-lg mb-2">
-        ⚖️
-      </div>
-      <h3 class="font-bold text-white text-base">Masa y Peso</h3>
-      <p class="text-slate-400 leading-relaxed">
-        <strong>1 kilogramo (kg)</strong> internacional equivale exactamente a <strong>2.20462 libras avoirdupois (lb)</strong>. En Colombia, en mercados tradicionales se usa la libra colombiana de 500 gramos.
-      </p>
-      <a href="/kilos-a-libras" class="inline-flex items-center gap-1 text-purple-400 hover:underline font-semibold pt-2">
-        <span>Ver tabla Kilos a Libras</span> &rarr;
-      </a>
-    </div>
-
   </section>
 
 </main>
@@ -324,7 +260,7 @@
     selA.innerHTML = '';
 
     const uKeys = Object.keys(cat.unidades);
-    uKeys.forEach((uk, idx) => {
+    uKeys.forEach((uk) => {
       const u = cat.unidades[uk];
       const optDe = new Option(`${u.nombre} (${u.simbolo})`, uk);
       const optA = new Option(`${u.nombre} (${u.simbolo})`, uk);
@@ -332,7 +268,6 @@
       selA.add(optA);
     });
 
-    // Valores por defecto inteligentes
     if (uKeys.length > 1) {
       selDe.selectedIndex = 0;
       selA.selectedIndex = 1;
@@ -349,7 +284,6 @@
 
     document.getElementById('calc-res-num').textContent = formRes;
 
-    // Actualizar fórmula
     const cat = ConvertEngine.CATEGORIAS[categoriaActual];
     const uDe = cat.unidades[de];
     const uA = cat.unidades[a];
@@ -361,6 +295,11 @@
     }
 
     renderEquivalenciasMultiples(val, de);
+  }
+
+  function setValor(v) {
+    document.getElementById('calc-input-valor').value = v;
+    recalcular();
   }
 
   function intercambiarUnidades() {
@@ -396,50 +335,9 @@
   function copiarResultado() {
     const res = document.getElementById('calc-res-num').textContent;
     navigator.clipboard.writeText(res).then(() => {
-      alert('Resultado copiado al portapapeles: ' + res);
-    });
-  }
-
-  // Buscador NLP
-  function ejecutarNLP() {
-    const q = document.getElementById('nlp-input').value;
-    const res = ConvertEngine.parsearQueryNatural(q);
-    const box = document.getElementById('nlp-result-box');
-
-    if (!res) {
-      alert("No pudimos reconocer la consulta. Intenta algo como: '100 m3 a litros', '50 km a millas', '10 kg a libras'.");
-      box.classList.add('hidden');
-      return;
-    }
-
-    if (res.especialTuberia) {
-      window.location.href = `/metros-cubicos-a-kilometros?volumen=${res.valor || 100}`;
-      return;
-    }
-
-    box.classList.remove('hidden');
-    document.getElementById('nlp-categoria').textContent = res.categoria;
-    document.getElementById('nlp-texto-resultado').textContent = `${ConvertEngine.formatearNumero(res.valorOriginal)} ${res.simboloDe} = ${res.resultadoFormateado} ${res.simboloA}`;
-    document.getElementById('nlp-detalle-formula').textContent = `Conversión exacta de ${res.unidadDe} a ${res.unidadA}.`;
-    
-    // Sincronizar con el convertidor principal
-    seleccionarCategoria(res.categoriaKey);
-    document.getElementById('calc-input-valor').value = res.valorOriginal;
-    document.getElementById('calc-select-de').value = res.keyDe;
-    document.getElementById('calc-select-a').value = res.keyA;
-    recalcular();
-  }
-
-  function buscarEjemplo(texto) {
-    document.getElementById('nlp-input').value = texto;
-    ejecutarNLP();
-  }
-
-  function copiarResultadoNLP() {
-    const txt = document.getElementById('nlp-texto-resultado').textContent;
-    navigator.clipboard.writeText(txt).then(() => {
-      document.getElementById('btn-copy-label').textContent = '¡Copiado!';
-      setTimeout(() => { document.getElementById('btn-copy-label').textContent = 'Copiar'; }, 2000);
+      const label = document.getElementById('label-copiado');
+      label.textContent = "¡Copiado!";
+      setTimeout(() => { label.textContent = "Copiar"; }, 2000);
     });
   }
 
@@ -447,9 +345,6 @@
   document.getElementById('calc-input-valor').addEventListener('input', recalcular);
   document.getElementById('calc-select-de').addEventListener('change', recalcular);
   document.getElementById('calc-select-a').addEventListener('change', recalcular);
-  document.getElementById('nlp-input').addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') ejecutarNLP();
-  });
 
   // Inicialización al cargar página
   inicializarTabs();
